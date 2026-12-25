@@ -1208,6 +1208,28 @@ const GUIDES = {
     },
     CH: [ { n:1, title:'Power Electronics Basics', tfr:'Bases de l’électronique de puissance', dig:2, fr:2 }, { n:2, title:'Buck Converter', tfr:'Hacheur série', dig:4, fr:4 }, { n:3, title:'Boost, Buck-Boost and Full Bridge', tfr:'Hacheur parallèle, à stockage inductif et en pont', dig:7, fr:7 }, { n:4, title:'Losses, Efficiency and Cooling', tfr:'Pertes, rendement et refroidissement', dig:10, fr:10 }, { n:5, title:'Fourier Series and Power', tfr:'Séries de Fourier et puissance', dig:12, fr:12 }, { n:6, title:'Inverters', tfr:'Les onduleurs', dig:14, fr:14 }, { n:7, title:'Lithium Batteries', tfr:'Batteries au lithium', dig:17, fr:17 } ]
   },/*E:pe*/
+  /*G:hm*/hm: {
+    name:'High school math', title:'High School Math', slug:'high-school-math', folder:'highschool', intro:'Title page',
+    pdf:'high-school-math/high-school-math-guide-en.pdf', file:'High School Math - Adam El Sakka.pdf',
+    fr:{ title:'Mathématiques du lycée', pdf:'high-school-math/high-school-math-guide-fr.pdf', file:'Mathematiques du lycee - Adam El Sakka.pdf' },
+    desc:'Functions, natural logarithm, complex numbers, counting, conditional probability, exponential, integration, sequences, transformations and space geometry. Made from my handwritten senior-year notes, with worked examples and diagrams, in English and French.',
+    ED: {
+      dig: { pages:41, title:'High school math, English edition', src:(p, t) => `high-school-math/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:41, title:'Mathématiques du lycée, édition française', src:(p, t) => `high-school-math/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Functions', tfr:'Fonctions', dig:2, fr:2 }, { n:2, title:'The Natural Logarithm', tfr:'Fonction logarithme népérien', dig:8, fr:8 }, { n:3, title:'Complex Numbers', tfr:'Les nombres complexes', dig:9, fr:9 }, { n:4, title:'Counting', tfr:'Dénombrement', dig:15, fr:15 }, { n:5, title:'Conditional Probability', tfr:'Probabilité conditionnelle', dig:17, fr:17 }, { n:6, title:'The Exponential Function', tfr:'Fonction exponentielle de base e', dig:20, fr:20 }, { n:7, title:'Integration', tfr:'Intégration', dig:22, fr:22 }, { n:8, title:'Sequences', tfr:'Suites numériques', dig:26, fr:26 }, { n:9, title:'Transformations', tfr:'Les transformations', dig:29, fr:29 }, { n:10, title:'Space Geometry', tfr:'Géométrie dans l’espace', dig:36, fr:36 } ]
+  },/*E:hm*/
+  /*G:hp*/hp: {
+    name:'High school physics', title:'High School Physics', slug:'high-school-physics', folder:'highschool', intro:'Title page',
+    pdf:'high-school-physics/high-school-physics-guide-en.pdf', file:'High School Physics - Adam El Sakka.pdf',
+    fr:{ title:'Physique du lycée', pdf:'high-school-physics/high-school-physics-guide-fr.pdf', file:'Physique du lycee - Adam El Sakka.pdf' },
+    desc:'Energy, momentum, RC and RL circuits, electromagnetic induction, the photoelectric effect, the atom and its spectra, the nucleus and radioactivity. Made from my handwritten senior-year notes, with diagrams, circuits and graphs, in English and French.',
+    ED: {
+      dig: { pages:26, title:'High school physics, English edition', src:(p, t) => `high-school-physics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:26, title:'Physique du lycée, édition française', src:(p, t) => `high-school-physics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Energy', tfr:'Énergie', dig:2, fr:2 }, { n:2, title:'Momentum', tfr:'Quantité de mouvement', dig:4, fr:4 }, { n:3, title:'RC Circuits', tfr:'Dipôle RC', dig:6, fr:6 }, { n:4, title:'Electromagnetic Induction', tfr:'Induction électromagnétique', dig:9, fr:9 }, { n:5, title:'Self-Induction (RL Circuits)', tfr:'Auto-induction (dipôle RL)', dig:12, fr:12 }, { n:6, title:'The Photoelectric Effect', tfr:'Effet photoélectrique', dig:16, fr:16 }, { n:7, title:'The Atom (Spectroscopy)', tfr:'L’atome (spectroscopie)', dig:19, fr:19 }, { n:8, title:'The Atomic Nucleus', tfr:'Le noyau atomique', dig:22, fr:22 }, { n:9, title:'Radioactivity', tfr:'La radioactivité', dig:24, fr:24 } ]
+  },/*E:hp*/
   /*NEW*/
 };
 const reader = $('reader'), rImg = $('rImg'), rPage = $('rPage'), rThumbs = $('rThumbs');
@@ -1244,7 +1266,7 @@ function openReader(p, m, g){ lastFocus = document.activeElement; guide = GUIDES
 function closeReader(){ reader.classList.remove('on'); document.body.style.overflow = (cpOpen || libOpen) ? 'hidden' : ''; setTimeout(() => reader.hidden = true, 350); if (lastFocus) lastFocus.focus(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
-const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] } ];
+const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] }, { id:'highschool', name:'High School', guides:['hm', 'hp'] } ];
 const IC = {
   pdf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>',
   hash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2 4.8 14M11.2 2 10 14M2.5 5.7h11.5M2 10.3h11.5"/></svg>',
