@@ -624,7 +624,7 @@ footer a{font-weight:600;color:var(--ink)}
 .g-cta{display:flex;justify-content:center;width:100%}
 
 /* ===== update: contact duo + resume ===== */
-.ab-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:14px;margin-top:36px}
+.ab-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:44px}
 .duo{display:flex;height:58px;border:1px solid var(--rule);border-radius:999px;background:#fff;box-shadow:0 14px 30px -22px rgba(11,27,51,.6);overflow:hidden}
 .duo a{display:grid;place-items:center;width:64px;color:var(--ink);transition:background-color .25s,color .25s}
 .duo a+a{border-left:1px solid var(--rule)}
@@ -657,18 +657,19 @@ footer a{font-weight:600;color:var(--ink)}
 .cv-btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .cv-btn.alt:hover,.cv-btn.alt:focus-visible{background:var(--signal)}
 /* ===== headings: one family, one case, three sizes ===== */
-.intro .name,.sec-head h2,.talk h2,.lib-head .lib-title,.cp-hero h1,.cp-sec h2,.stop h3{font-weight:700;font-variation-settings:"wdth" 100;letter-spacing:-.015em;line-height:1.15;text-transform:none;white-space:normal}
-.intro .name,.cp-hero h1{font-size:clamp(32px,4vw,48px)}
+.sec-head h2,.talk h2,.lib-head .lib-title,.cp-hero h1,.cp-sec h2,.stop h3{font-weight:700;font-variation-settings:"wdth" 100;letter-spacing:-.015em;line-height:1.15;text-transform:none;white-space:normal}
+.cp-hero h1{font-size:clamp(32px,4vw,48px)}
 .sec-head h2,.talk h2,.lib-head .lib-title{font-size:clamp(27px,2.8vw,34px)}
 .stop h3,.cp-sec h2{font-size:21px;letter-spacing:-.01em}
-.intro .name{margin:0 0 clamp(24px,3vw,36px)}
+.intro .name{font-weight:820;font-variation-settings:"wdth" 70;letter-spacing:-.01em;line-height:.9;text-transform:uppercase;margin-bottom:clamp(28px,4vw,56px)}
+.intro .name .gap{width:.2em}
 .cp-hero h1{margin:12px 0 22px;overflow-wrap:anywhere}
 .cp-sec h2{margin-bottom:16px}
 .lib-head .lib-title{margin:0}
 .stop h3{margin:10px 0 6px}
 .org-row h3{margin:5px 0 0}
 .sec{padding:clamp(56px,7vw,88px) 0}
-.sec.intro{padding-top:104px}
+.sec.intro{padding-top:clamp(92px,12vh,124px)}
 .sec-head{margin-bottom:clamp(28px,3.5vw,44px)}
 .sec-head p,.talk .wrap p,.lib-head .lib-sub{margin-top:6px;font-size:17px;line-height:1.5}
 .sec-head p{color:var(--slate)}
@@ -690,14 +691,16 @@ footer a{font-weight:600;color:var(--ink)}
 <section class="sec intro" id="about">
   <div class="home-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 class="name">Hi, I’m Adam El Sakka</h1>
+    <div class="name-wrap"><h1 class="name" id="name" aria-label="Hi, I’m Adam El Sakka"></h1></div>
     <div class="ab-grid">
       <figure class="ab-photo" oncontextmenu="return false"><div class="ph" role="img" aria-label="Adam El Sakka"></div><span class="ph-shield" aria-hidden="true"></span></figure>
       <div class="ab-text">
-        <p class="ab-lead fade-up" style="--d:.15s">I’ve always wondered what’s out there, above us.</p>
-        <p class="fade-up" style="--d:.2s">I think a lot about how big the universe is, and how we’re just a grain of sand in it. That’s why I love physics, and why I want to work on spacecraft.</p>
-        <p class="fade-up" style="--d:.25s">I’m from Lebanon. I did my first year of electrical engineering in Beirut, and now I’m in my second year at Université Grenoble Alpes.</p>
-        <p class="rv">I also put my course notes on this site. They’re free, so take whatever helps you.</p>
+        <p class="ab-lead fade-up" style="--d:.15s">I’m an electrical engineering student at Université Grenoble Alpes, interested in electronics, energy systems, automatic control and space technology.</p>
+        <p class="fade-up" style="--d:.2s">I started engineering at Beirut Arab University, in Electrical Power and Machines Engineering. My first year was all foundations: electric circuits, classical physics, electricity and magnetism, calculus, linear algebra and differential equations.</p>
+        <p class="fade-up" style="--d:.25s">During that year I also worked as a private physics and maths tutor for the Lebanese Baccalaureate, teaching students in Lebanon and abroad, online and in person. Explaining hard ideas simply, week after week, changed how I learn them myself.</p>
+        <p class="rv">In 2026 I was accepted to Sorbonne Université, Université Grenoble Alpes and Université de Bretagne Occidentale. I chose Grenoble for its licence in electronics, electrical energy and automatic control (EEA), where I now study power electronics, electronic systems and digital logic, in French. I am also interested in automatic control, embedded systems and robotics.</p>
+        <p class="rv">Alongside my studies, I have completed additional training in rocket science through the University of Michigan, MATLAB, Simulink, Simscape, control design and circuit simulation through MathWorks and Python through Cisco Networking Academy, and earned the CSWA certification from Dassault Systèmes.</p>
+        <p class="rv">Over the years, I have built a collection of handwritten notes across several courses. I am now digitizing them to make these resources publicly available to students and anyone who may find them useful.</p>
         <div class="ab-actions rv">
           <div class="duo" role="group" aria-label="Contact">
             <a href="https://www.linkedin.com/in/adam-el-sakka" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
@@ -922,6 +925,24 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const NAVY = '#0b1b33', SIG = '#ffb000', GRID = '#e3eaf4';
 const LI = 'https://www.linkedin.com/in/adam-el-sakka';
+
+/* ================= name: fit to width, one line (two on phones) ================= */
+const nameEl = $('name');
+function buildName(){
+  const lines = innerWidth < 720 ? ['Hi, I’m', 'Adam El Sakka'] : ['Hi, I’m Adam El Sakka'];
+  let k = 0;
+  nameEl.innerHTML = lines.map(l => `<span class="ln">${[...l].map(c => c === ' ' ? '<span class="gap"></span>' : `<span class="ch" style="--i:${k++}">${c}</span>`).join('')}</span>`).join('<br>');
+  fitName();
+}
+function fitName(){
+  const w = nameEl.parentElement.clientWidth;
+  nameEl.style.fontSize = '100px';
+  const widest = Math.max(...[...nameEl.querySelectorAll('.ln')].map(l => l.getBoundingClientRect().width));
+  nameEl.style.fontSize = Math.min(w / widest * 100 * .98, 190, innerHeight * (innerWidth < 720 ? .12 : .17)) + 'px';
+}
+let lastTwo = null;
+function onResizeName(){ const two = innerWidth < 720; if (two !== lastTwo){ lastTwo = two; buildName(); } else fitName(); }
+onResizeName();
 
 /* ================= hero spotlight, magnetic buttons, counters ================= */
 const hero = $('about');
@@ -1517,9 +1538,9 @@ function loop(now){
   if (scanVisible) scanTick(dt);
   requestAnimationFrame(loop);
 }
-addEventListener('resize', () => { clearTimeout(loop.r); loop.r = setTimeout(() => { measure(); onScroll(); }, 120); });
+addEventListener('resize', () => { clearTimeout(loop.r); loop.r = setTimeout(() => { onResizeName(); measure(); onScroll(); }, 120); });
 measure(); paint(); onScroll(); requestAnimationFrame(loop);
-document.fonts && document.fonts.ready.then(() => { measure(); });
+document.fonts && document.fonts.ready.then(() => { measure(); fitName(); });
 })();
 </script>
 </body>
