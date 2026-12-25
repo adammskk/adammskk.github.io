@@ -57,7 +57,7 @@ button{font:inherit;color:inherit}
 .name-wrap{overflow:hidden;padding-bottom:.06em}
 .name{margin:18px 0 6px;font-weight:850;font-variation-settings:"wdth" 118;letter-spacing:-.035em;line-height:.88;white-space:nowrap}
 .name .ln{display:inline-block;white-space:nowrap}
-.name .ch{display:inline-block;transform:translateY(105%);opacity:0;animation:rise .5s var(--spring) forwards;animation-delay:calc(.05s + var(--i) * 18ms)}
+.name .ch{display:inline-block;transform:translateY(105%);opacity:0;animation:rise .525s var(--spring) forwards;animation-delay:calc(.0525s + var(--i) * 18.9ms)}
 .name .gap{display:inline-block;width:.24em}
 @keyframes rise{to{transform:none;opacity:1}}
 .hero-row{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(20px,3vw,36px)}
@@ -68,7 +68,7 @@ button{font:inherit;color:inherit}
 .stats div{padding:0}
 .stats b{display:block;font-size:44px;font-weight:800;font-variation-settings:"wdth" 120;line-height:1}
 .stats span{font-size:13.5px;color:var(--slate)}
-.fade-up{opacity:0;transform:translateY(16px);animation:fu .4s var(--ease) forwards;animation-delay:var(--d,0s)}
+.fade-up{opacity:0;transform:translateY(16px);animation:fu .42s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fu{to{opacity:1;transform:none}}
 @media (max-width:1080px){.hero-row{grid-template-columns:1fr}.intro p{max-width:40em}}
 
@@ -674,6 +674,7 @@ footer a{font-weight:600;color:var(--ink)}
 .sec-head p,.talk .wrap p,.lib-head .lib-sub{margin-top:6px;font-size:17px;line-height:1.5}
 .sec-head p{color:var(--slate)}
 .talk .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(56px,7vw,88px)}
+.ab-text p.rv{transition-duration:.368s}
 </style>
 </head>
 <body>
@@ -695,9 +696,9 @@ footer a{font-weight:600;color:var(--ink)}
     <div class="ab-grid">
       <figure class="ab-photo" oncontextmenu="return false"><div class="ph" role="img" aria-label="Adam El Sakka"></div><span class="ph-shield" aria-hidden="true"></span></figure>
       <div class="ab-text">
-        <p class="ab-lead fade-up" style="--d:.15s">I’m an electrical engineering student from Lebanon, now at Université Grenoble Alpes, and I want to work on spacecraft.</p>
-        <p class="fade-up" style="--d:.2s">I’ve always wondered what’s out there, above us. I think a lot about how big the universe is, and how we’re just a grain of sand in it. It’s a big part of why I love physics.</p>
-        <p class="fade-up" style="--d:.25s">I did my first year at Beirut Arab University, and tutored physics and math for the Lebanese Baccalaureate at the same time. In 2026 I was accepted to Sorbonne Université, Université Grenoble Alpes and Université de Bretagne Occidentale. I chose Grenoble, where I’m in the second year of a licence in electronics, electrical energy and automatic control (EEA), taught in French.</p>
+        <p class="ab-lead fade-up" style="--d:.158s">I’m an electrical engineering student from Lebanon, now at Université Grenoble Alpes, and I want to work on spacecraft.</p>
+        <p class="fade-up" style="--d:.21s">I’ve always wondered what’s out there, above us. I think a lot about how big the universe is, and how we’re just a grain of sand in it. It’s a big part of why I love physics.</p>
+        <p class="fade-up" style="--d:.263s">I did my first year at Beirut Arab University, and tutored physics and math for the Lebanese Baccalaureate at the same time. In 2026 I was accepted to Sorbonne Université, Université Grenoble Alpes and Université de Bretagne Occidentale. I chose Grenoble, where I’m in the second year of a licence in electronics, electrical energy and automatic control (EEA), taught in French.</p>
         <p class="rv">Outside class, I completed a rocket science specialization from the University of Michigan, took courses in MATLAB, Simulink and Python, and passed the SOLIDWORKS CSWA exam. I’m most interested in power electronics, control, embedded systems and robotics.</p>
         <p class="rv">I also have handwritten notes from many of my courses. I’m turning them into digital guides and sharing them here for free, so take whatever helps you.</p>
         <div class="ab-actions rv">
