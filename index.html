@@ -601,6 +601,12 @@ html{scroll-behavior:smooth}
 .lc-pill svg,.lc-count svg{width:13px;height:13px}
 .lc-body{padding:16px 18px 18px}
 .lc-body h3{margin:0;font-size:18px;font-weight:720;line-height:1.3}
+.nb{white-space:nowrap}
+.flags{display:inline-flex;gap:5px;margin-left:8px;vertical-align:-1px;white-space:nowrap}
+.flag{display:inline-block;width:19px;height:13px;border-radius:2.5px;overflow:hidden;box-shadow:0 0 0 1px rgba(11,27,51,.16);flex:none}
+.flag svg{display:block;width:100%;height:100%}
+.guide h2 .flags{gap:8px;margin-left:14px;vertical-align:.12em}.guide h2 .flag{width:30px;height:20px;border-radius:4px}
+.btn .flag{width:21px;height:14px}
 .lc-body p{margin:6px 0 0;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lcard.folder .lc-prev{background:linear-gradient(160deg,var(--signal-soft),var(--panel))}
 .lc-stack img{position:absolute;left:50%;top:50%;width:36%;aspect-ratio:1240/1754;object-fit:cover;border-radius:4px;box-shadow:0 12px 20px -12px rgba(11,27,51,.55);transform:translate(calc(-50% + var(--o) * 46%),-50%) rotate(calc(var(--o) * 7deg));transition:transform .45s var(--spring)}
@@ -1373,7 +1379,30 @@ const GUIDES = {
       dig:  { pages:25, title:'Dynamics, digital edition', src:(p, t) => `dynamics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
     CH: [ { n:1, title:'Kinematics of a particle', hand:1, dig:2 }, { n:2, title:'Kinetics of a particle: force and acceleration', hand:21, dig:12 }, { n:3, title:'The work of a force', hand:27, dig:16 }, { n:4, title:'Impulse and momentum', hand:32, dig:20 }, { n:5, title:'Kinematics of a rigid body', hand:37, dig:23 } ]
-  }
+  },
+  /*G:vs*/vs: {
+    name:'Vector spaces, matrices and data fitting', title:'Vector Spaces, Matrices & Data Fitting', slug:'vector-spaces', folder:'mathematics', intro:'Title page',
+    pdf:'vector-spaces/vector-spaces-guide-en.pdf', file:'Vector Spaces, Matrices and Data Fitting - Adam El Sakka.pdf',
+    fr:{ title:'Espaces vectoriels, matrices et ajustement de données', pdf:'vector-spaces/vector-spaces-guide-fr.pdf', file:'Espaces vectoriels, matrices et ajustement de donnees - Adam El Sakka.pdf' },
+    desc:'Vector spaces, bases and rank, inner products and projection, matrices, linear transformations and linear systems, then least squares, regression and polynomial interpolation. Made from my second-year notes, with worked examples and diagrams, in English and French.',
+    ED: {
+      dig: { pages:28, title:'Vector spaces, matrices and data fitting, English edition', src:(p, t) => `vector-spaces/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:30, title:'Espaces vectoriels, matrices et ajustement de données, édition française', src:(p, t) => `vector-spaces/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Introduction to Vector Spaces', tfr:'Introduction aux espaces vectoriels', dig:2, fr:2 }, { n:2, title:'Basis, Dimension and Rank', tfr:'Base, dimension et rang', dig:6, fr:6 }, { n:3, title:'Inner Product and Projection', tfr:'Produit scalaire et projection', dig:9, fr:9 }, { n:4, title:'Matrix Algebra', tfr:'Calcul matriciel', dig:11, fr:12 }, { n:5, title:'Matrices and Linear Transformations', tfr:'Matrices et applications linéaires', dig:13, fr:15 }, { n:6, title:'Systems of Linear Equations', tfr:'Systèmes linéaires', dig:15, fr:17 }, { n:7, title:'Introduction to Least Squares', tfr:'Introduction aux moindres carrés', dig:18, fr:20 }, { n:8, title:'Linear Regression', tfr:'Régression linéaire', dig:20, fr:22 }, { n:9, title:'General Least Squares', tfr:'Moindres carrés généralisés', dig:22, fr:24 }, { n:10, title:'Polynomial Interpolation', tfr:'Interpolation polynomiale', dig:24, fr:26 }, { n:11, title:'Lagrange Interpolation', tfr:'Interpolation de Lagrange', dig:26, fr:28 } ]
+  },/*E:vs*/
+  /*G:ow*/ow: {
+    name:'Oscillations, waves, electrostatics and thermodynamics', title:'Oscillations, Waves, Electrostatics & Thermodynamics', slug:'oscillations-waves', folder:'physics', intro:'Title page',
+    pdf:'oscillations-waves/oscillations-waves-guide-en.pdf', file:'Oscillations, Waves, Electrostatics and Thermodynamics - Adam El Sakka.pdf',
+    fr:{ title:'Oscillations, ondes, électrostatique et thermodynamique', pdf:'oscillations-waves/oscillations-waves-guide-fr.pdf', file:'Oscillations, ondes, electrostatique et thermodynamique - Adam El Sakka.pdf' },
+    desc:'Free, damped and forced oscillations and resonance, traveling, standing and sound waves, electric fields, Gauss’s law and potential, and the laws of thermodynamics with heat engines. Made from my second-year notes, with worked examples and diagrams, in English and French.',
+    ED: {
+      dig: { pages:20, title:'Oscillations, waves, electrostatics and thermodynamics, English edition', src:(p, t) => `oscillations-waves/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:20, title:'Oscillations, ondes, électrostatique et thermodynamique, édition française', src:(p, t) => `oscillations-waves/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Mechanical Oscillations', tfr:'Oscillations mécaniques', dig:2, fr:2 }, { n:2, title:'Waves', tfr:'Ondes', dig:7, fr:7 }, { n:3, title:'Electrostatics', tfr:'Électrostatique', dig:12, fr:12 }, { n:4, title:'Thermodynamics', tfr:'Thermodynamique', dig:17, fr:17 } ]
+  },/*E:ow*/
+  /*NEW*/
 };
 const reader = $('reader'), rImg = $('rImg'), rPage = $('rPage'), rThumbs = $('rThumbs');
 let guide = 'calc', mode = 'dig', page = 1, lastFocus = null, thumbs = [];
@@ -1390,7 +1419,7 @@ function setPage(p){
   const swap = () => {
     page = p; rImg.src = ed().src(p); rImg.alt = `${ed().title}, page ${p} of ${ed().pages}`;
     const ch = G().CH.reduce((b, c) => (p >= c[mode] && (!b || c[mode] >= b[mode])) ? c : b, null);
-    $('rChap').textContent = ch ? `Chapter ${ch.n}: ${ch.title}` : G().intro; $('rNum').textContent = p;
+    $('rChap').textContent = ch ? (mode === 'fr' ? `Chapitre ${ch.n} : ${ch.tfr}` : `Chapter ${ch.n}: ${ch.title}`) : (mode === 'fr' ? 'Page de titre' : G().intro); $('rNum').textContent = p;
     $('rBar').style.width = (p / ed().pages * 100) + '%'; $('rPrev').disabled = p === 1; $('rNext').disabled = p === ed().pages;
     thumbs.forEach((b, i) => b.classList.toggle('on', i + 1 === p));
     const tb = thumbs[p - 1]; rThumbs.scrollLeft = tb.offsetLeft - rThumbs.clientWidth / 2 + tb.offsetWidth / 2;
@@ -1405,45 +1434,56 @@ function setMode(m){
   const ch = [...G().CH].reverse().find(c => page >= c[mode]);
   mode = m; buildThumbs(); setPage(ch ? ch[m] : 1);
 }
-function openReader(p, m, g){ lastFocus = document.activeElement; guide = GUIDES[g] ? g : 'calc'; mode = 'dig'; reader.setAttribute('aria-label', `${G().name} notes`); buildThumbs(); reader.hidden = false; document.body.style.overflow = 'hidden'; setPage(p); requestAnimationFrame(() => reader.classList.add('on')); $('rClose').focus(); }
+function openReader(p, m, g){ lastFocus = document.activeElement; guide = GUIDES[g] ? g : 'calc'; mode = m === 'fr' && G().ED.fr ? 'fr' : 'dig'; rImg.lang = mode === 'fr' ? 'fr' : 'en'; reader.setAttribute('aria-label', `${G().name} notes`); buildThumbs(); reader.hidden = false; document.body.style.overflow = 'hidden'; setPage(p); requestAnimationFrame(() => reader.classList.add('on')); $('rClose').focus(); }
 function closeReader(){ reader.classList.remove('on'); document.body.style.overflow = (cpOpen || libOpen) ? 'hidden' : ''; setTimeout(() => reader.hidden = true, 350); if (lastFocus) lastFocus.focus(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
-const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] } ];
+const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] } ];
 const IC = {
   pdf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>',
   hash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2 4.8 14M11.2 2 10 14M2.5 5.7h11.5M2 10.3h11.5"/></svg>',
   folder:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.5h4.3l1.5 1.7h6.6v8.3H1.8z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>'
 };
+const FLAG = {
+  en:'<svg viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path stroke="#b22234" stroke-width="2" d="M0 1h38M0 5h38M0 9h38M0 13h38M0 17h38M0 21h38M0 25h38"/><path fill="#3c3b6e" d="M0 0h17v14H0z"/><path stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0 3.3" d="M2.2 2.4h13M3.9 5.4h11M2.2 8.4h13M3.9 11.4h11"/></svg>',
+  fr:'<svg viewBox="0 0 38 26" aria-hidden="true"><path fill="#fff" d="M0 0h38v26H0z"/><path fill="#0055a4" d="M0 0h12.67v26H0z"/><path fill="#ef4135" d="M25.33 0H38v26H25.33z"/></svg>'
+};
+const LANG = { en:'English', fr:'French' };
+const flag = l => `<span class="flag" role="img" aria-label="${LANG[l]}" title="Available in ${LANG[l]}">${FLAG[l]}</span>`;
+const flags = g => `<span class="flags">${(g.ED.fr ? ['en', 'fr'] : ['en']).map(flag).join('')}</span>`;
+const withFlags = g => { const w = g.title.split(' '), l = w.pop(); return `${w.join(' ')} <span class="nb">${l}${flags(g)}</span>`; };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const fold = id => FOLDERS.find(f => f.id === id);
 const gHref = id => `#library/${GUIDES[id].folder}/${GUIDES[id].slug}`;
 const chapRow = (id, c, label) => `<li><button data-read="${c.dig}" data-mode="dig" data-guide="${id}"><b>${c.n}</b><span>${label || c.title}</span><span>page ${c.dig}</span></button></li>`;
 function guideCard(id){
   const g = GUIDES[id];
-  return `<a class="lcard" href="${gHref(id)}"><div class="lc-prev"><img src="${g.ED.dig.src(1)}" alt="" loading="lazy"><span class="lc-pill">${IC.pdf}PDF</span><span class="lc-count" title="${g.ED.dig.pages} pages">${IC.hash}${g.ED.dig.pages}</span></div><div class="lc-body"><h3>${g.title}</h3><p>${fold(g.folder).name} · ${g.CH.length} chapters</p></div></a>`;
+  return `<a class="lcard" href="${gHref(id)}"><div class="lc-prev"><img src="${g.ED.dig.src(1)}" alt="" loading="lazy"><span class="lc-pill">${IC.pdf}PDF</span><span class="lc-count" title="${g.ED.dig.pages} pages">${IC.hash}${g.ED.dig.pages}</span></div><div class="lc-body"><h3>${withFlags(g)}</h3><p>${fold(g.folder).name} · ${g.CH.length} chapters</p></div></a>`;
 }
 function folderCard(f){
   const n = f.guides.length, imgs = f.guides.slice(0, 3).map((id, k) => `<img src="${GUIDES[id].ED.dig.src(1, 1)}" alt="" style="--o:${(k - (Math.min(n, 3) - 1) / 2).toFixed(2)}">`).join('');
-  return `<a class="lcard folder" href="#library/${f.id}"><div class="lc-prev"><div class="lc-stack">${imgs}</div><span class="lc-pill">${IC.folder}Folder</span><span class="lc-count" title="${n} guides">${IC.pdf}${n}</span></div><div class="lc-body"><h3>${f.name}</h3><p>${f.guides.map(id => GUIDES[id].title).join(', ')}</p></div></a>`;
+  return `<a class="lcard folder" href="#library/${f.id}"><div class="lc-prev"><div class="lc-stack">${imgs}</div><span class="lc-pill">${IC.folder}Folder</span><span class="lc-count" title="${plural(n, 'guide')}">${IC.pdf}${n}</span></div><div class="lc-body"><h3>${f.name}</h3><p>${f.guides.map(id => GUIDES[id].title).join(', ')}</p></div></a>`;
 }
 const sec = (title, n, inner) => `<section class="lib-sec"><h2 class="lib-h">${title}${n === undefined ? '' : `<small>${n}</small>`}</h2>${inner}</section>`;
 const grid = cards => `<div class="lgrid">${cards.join('')}</div>`;
 function guideView(id){
   const g = GUIDES[id], f = fold(g.folder);
   return `<article class="guide"><button class="g-cover" data-read="1" data-mode="dig" data-guide="${id}" aria-label="Read the ${g.title} guide"><img src="${g.ED.dig.src(1)}" alt="Cover of the ${g.title} guide"></button>
-    <div class="g-body"><div class="g-meta"><span class="badge">${f.name}</span></div><h2>${g.title}</h2><p>${g.desc}</p>
-    <div class="g-stats"><span><b>${g.CH.length}</b> chapters</span><span><b>${g.ED.dig.pages}</b> digital pages</span><span><b>${g.ED.hand.pages}</b> handwritten pages</span></div>
-    <div class="read-btns"><button class="btn sig mag" data-read="1" data-mode="dig" data-guide="${id}">Read online</button><a class="btn line" href="${g.pdf}" download="${g.file}">${IC.dl}Download PDF</a></div>
+    <div class="g-body"><div class="g-meta"><span class="badge">${f.name}</span></div><h2>${withFlags(g)}</h2><p>${g.desc}</p>
+    <div class="g-stats"><span><b>${g.CH.length}</b> chapters</span><span><b>${g.ED.dig.pages}</b> digital pages</span>${g.ED.hand ? `<span><b>${g.ED.hand.pages}</b> handwritten pages</span>` : ''}${g.ED.fr ? '<span><b>2</b> languages</span>' : ''}</div>
+    ${g.ED.fr ? `<div class="read-btns"><button class="btn sig mag" data-read="1" data-mode="dig" data-guide="${id}">${flag('en')}Read in English</button><button class="btn sig mag" data-read="1" data-mode="fr" data-guide="${id}">${flag('fr')}Lire en français</button></div>
+    <div class="read-btns"><a class="btn line" href="${g.pdf}" download="${g.file}">${IC.dl}PDF, English</a><a class="btn line" href="${g.fr.pdf}" download="${g.fr.file}">${IC.dl}PDF, français</a></div>`
+    : `<div class="read-btns"><button class="btn sig mag" data-read="1" data-mode="dig" data-guide="${id}">Read online</button><a class="btn line" href="${g.pdf}" download="${g.file}">${IC.dl}Download PDF</a></div>`}
     <ol class="chap">${g.CH.map(c => chapRow(id, c)).join('')}</ol></div></article>`;
 }
 function searchView(q){
   const words = q.toLowerCase().split(/\s+/).filter(Boolean), hit = t => words.every(w => t.toLowerCase().includes(w));
   const ids = Object.keys(GUIDES);
   const fs = FOLDERS.filter(f => hit(f.name + ' ' + f.guides.map(id => GUIDES[id].title).join(' ')));
-  const gs = ids.filter(id => { const g = GUIDES[id]; return hit([g.title, g.desc, fold(g.folder).name, g.CH.map(c => c.title).join(' ')].join(' ')); });
-  const cs = ids.flatMap(id => GUIDES[id].CH.filter(c => hit(c.title + ' ' + GUIDES[id].title)).map(c => chapRow(id, c, `${GUIDES[id].title} · ${c.title}`)));
+  const gs = ids.filter(id => { const g = GUIDES[id]; return hit([g.title, g.fr ? g.fr.title + ' French français' : '', g.desc, fold(g.folder).name, g.CH.map(c => c.title + ' ' + (c.tfr || '')).join(' ')].join(' ')); });
+  const cs = ids.flatMap(id => GUIDES[id].CH.filter(c => hit(c.title + ' ' + (c.tfr || '') + ' ' + GUIDES[id].title)).map(c => chapRow(id, c, `${GUIDES[id].title} · ${c.title}`)));
   if (!fs.length && !gs.length && !cs.length) return `<p class="lib-empty">No notes match “${esc(q)}”.</p>`;
   return (fs.length ? sec('Folders', fs.length, grid(fs.map(folderCard))) : '') + (gs.length ? sec('Guides', gs.length, grid(gs.map(guideCard))) : '') + (cs.length ? sec('Chapters', cs.length, `<ol class="chap">${cs.join('')}</ol>`) : '');
 }
@@ -1460,7 +1500,7 @@ function renderLib(fid, gslug){
   let h;
   if (q) h = searchView(q);
   else if (gid) h = guideView(gid);
-  else if (f) h = sec(f.name, `${f.guides.length} guides`, grid(f.guides.map(guideCard)));
+  else if (f) h = sec(f.name, plural(f.guides.length, 'guide'), grid(f.guides.map(guideCard)));
   else h = sec('Folders', FOLDERS.length, grid(FOLDERS.map(folderCard))) + sec('All guides', Object.keys(GUIDES).length, grid(Object.keys(GUIDES).map(guideCard)));
   libView.innerHTML = `<div class="lib-view-in">${h}</div>`;
   document.querySelector('.lib-head').classList.toggle('compact', !!(f && !q));
