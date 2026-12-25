@@ -9,7 +9,6 @@ A static site with no build step: open `index.html` in a browser, or host it as-
 - **Experience**: physics and maths tutoring, with a timeline chart
 - **Education**: Beirut Arab University, admissions (May 2026), Université Grenoble Alpes, as a scroll-drawn timeline
 - **Certifications**: a draggable 3D ring of nine credentials, showing my certificates (`certs/`), with a full-size view
-- **Projects**: a single-phase inverter simulation (team lab), and a classical physics book, in progress
 - **Guides**: a guide library with folders (Mathematics: calculus, differential equations, linear algebra, probability and statistics, and vector spaces, matrices and data fitting; Physics: electricity and magnetism, classical physics, dynamics, and oscillations, waves, electrostatics and thermodynamics; Chemistry: principles of chemistry; Electrical Engineering: digital logic and power electronics), search, an in-page reader and downloadable PDFs
 
 `calculus/`, `differential-equations/`, `linear-algebra/`, `probability-statistics/`, `electricity-magnetism/`, `classical-physics/`, `dynamics/` and `principles-of-chemistry/` each hold the handwritten note pages (`pNN.jpg`) with thumbnails (`tNN.jpg`), the digital edition in `digital/` (`dNN.jpg`, `tNN.jpg`), and the guide as a PDF.
