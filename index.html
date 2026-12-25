@@ -1402,6 +1402,28 @@ const GUIDES = {
     },
     CH: [ { n:1, title:'Mechanical Oscillations', tfr:'Oscillations mécaniques', dig:2, fr:2 }, { n:2, title:'Waves', tfr:'Ondes', dig:7, fr:7 }, { n:3, title:'Electrostatics', tfr:'Électrostatique', dig:12, fr:12 }, { n:4, title:'Thermodynamics', tfr:'Thermodynamique', dig:17, fr:17 } ]
   },/*E:ow*/
+  /*G:dl*/dl: {
+    name:'Digital logic', title:'Digital Logic', slug:'digital-logic', folder:'electrical', intro:'Title page',
+    pdf:'digital-logic/digital-logic-guide-en.pdf', file:'Digital Logic - Adam El Sakka.pdf',
+    fr:{ title:'Logique numérique', pdf:'digital-logic/digital-logic-guide-fr.pdf', file:'Logique numerique - Adam El Sakka.pdf' },
+    desc:'Boolean algebra, logic gates and circuits, chip compatibility, Karnaugh maps and number systems, then flip-flops, registers and counters. Made from my second-year notes, with timing diagrams and worked examples, in English and French.',
+    ED: {
+      dig: { pages:22, title:'Digital logic, English edition', src:(p, t) => `digital-logic/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:22, title:'Logique numérique, édition française', src:(p, t) => `digital-logic/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Boolean Algebra', tfr:'Algèbre de Boole', dig:2, fr:2 }, { n:2, title:'Building Logic Functions', tfr:'Réalisation de fonctions logiques', dig:4, fr:4 }, { n:3, title:'Connecting Logic Gates', tfr:'Assemblage des portes logiques', dig:7, fr:7 }, { n:4, title:'Karnaugh Maps', tfr:'Tableaux de Karnaugh', dig:9, fr:9 }, { n:5, title:'Number Systems', tfr:'Systèmes de numération', dig:12, fr:12 }, { n:6, title:'Latches and Flip-Flops', tfr:'Les bascules', dig:15, fr:15 }, { n:7, title:'Registers and Counters', tfr:'Registres et compteurs', dig:18, fr:18 }, { n:8, title:'Integrated Counters', tfr:'Les compteurs intégrés', dig:21, fr:21 } ]
+  },/*E:dl*/
+  /*G:pe*/pe: {
+    name:'Power electronics', title:'Power Electronics', slug:'power-electronics', folder:'electrical', intro:'Title page',
+    pdf:'power-electronics/power-electronics-guide-en.pdf', file:'Power Electronics - Adam El Sakka.pdf',
+    fr:{ title:'Électronique de puissance', pdf:'power-electronics/power-electronics-guide-fr.pdf', file:'Electronique de puissance - Adam El Sakka.pdf' },
+    desc:'Buck, boost, buck-boost and full-bridge converters, losses and cooling, Fourier series, single-phase and three-phase inverters with PWM, and lithium batteries. Made from my second-year notes, with circuits and waveforms, in English and French.',
+    ED: {
+      dig: { pages:19, title:'Power electronics, English edition', src:(p, t) => `power-electronics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:19, title:'Électronique de puissance, édition française', src:(p, t) => `power-electronics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Power Electronics Basics', tfr:'Bases de l’électronique de puissance', dig:2, fr:2 }, { n:2, title:'Buck Converter', tfr:'Hacheur série', dig:4, fr:4 }, { n:3, title:'Boost, Buck-Boost and Full Bridge', tfr:'Hacheur parallèle, à stockage inductif et en pont', dig:7, fr:7 }, { n:4, title:'Losses, Efficiency and Cooling', tfr:'Pertes, rendement et refroidissement', dig:10, fr:10 }, { n:5, title:'Fourier Series and Power', tfr:'Séries de Fourier et puissance', dig:12, fr:12 }, { n:6, title:'Inverters', tfr:'Les onduleurs', dig:14, fr:14 }, { n:7, title:'Lithium Batteries', tfr:'Batteries au lithium', dig:17, fr:17 } ]
+  },/*E:pe*/
   /*NEW*/
 };
 const reader = $('reader'), rImg = $('rImg'), rPage = $('rPage'), rThumbs = $('rThumbs');
@@ -1438,7 +1460,7 @@ function openReader(p, m, g){ lastFocus = document.activeElement; guide = GUIDES
 function closeReader(){ reader.classList.remove('on'); document.body.style.overflow = (cpOpen || libOpen) ? 'hidden' : ''; setTimeout(() => reader.hidden = true, 350); if (lastFocus) lastFocus.focus(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
-const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] } ];
+const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] } ];
 const IC = {
   pdf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>',
   hash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2 4.8 14M11.2 2 10 14M2.5 5.7h11.5M2 10.3h11.5"/></svg>',
