@@ -62,7 +62,7 @@ button{font:inherit;color:inherit}
 .name-wrap{overflow:hidden;padding-bottom:.06em}
 .name{margin:18px 0 6px;font-weight:850;font-variation-settings:"wdth" 118;letter-spacing:-.035em;line-height:.88;white-space:nowrap}
 .name .ln{display:inline-block;white-space:nowrap}
-.name .ch{display:inline-block;transform:translateY(105%);opacity:0;animation:rise .9s var(--spring) forwards;animation-delay:calc(.15s + var(--i) * 45ms)}
+.name .ch{display:inline-block;transform:translateY(105%);opacity:0;animation:rise .5s var(--spring) forwards;animation-delay:calc(.05s + var(--i) * 18ms)}
 .name .gap{display:inline-block;width:.24em}
 @keyframes rise{to{transform:none;opacity:1}}
 .hero-row{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(20px,3vw,36px)}
@@ -73,7 +73,7 @@ button{font:inherit;color:inherit}
 .stats div{padding:0}
 .stats b{display:block;font-size:44px;font-weight:800;font-variation-settings:"wdth" 120;line-height:1}
 .stats span{font-size:13.5px;color:var(--slate)}
-.fade-up{opacity:0;transform:translateY(16px);animation:fu .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+.fade-up{opacity:0;transform:translateY(16px);animation:fu .4s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fu{to{opacity:1;transform:none}}
 @media (max-width:1080px){.hero-row{grid-template-columns:1fr}.intro p{max-width:40em}}
 
@@ -130,10 +130,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .sec-head p{color:var(--slate);max-width:32em;font-size:1.06rem}
 .num{display:block;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:12px}
 @media (max-width:1100px){.sec-head{grid-template-columns:1fr}}
-.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .35s var(--ease),transform .35s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--spring);transition-delay:calc(var(--i) * 70ms)}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .4s var(--spring);transition-delay:calc(var(--i) * 40ms)}
 .split.in .w>span{transform:none}
 .tag{display:inline-block;font-size:13.5px;padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--grid);color:var(--slate);transition:background-color .2s,border-color .2s,color .2s,transform .2s}
 .tag:hover{background:var(--signal-soft);border-color:var(--signal);color:var(--ink);transform:translateY(-2px)}
@@ -185,7 +185,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .stop .dot{position:absolute;left:var(--x);top:6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:2px solid var(--rule);transition:all .5s var(--spring);z-index:1}
 .stop.on .dot{border-color:var(--ink);background:var(--ink);transform:scale(1.1)}
 .stop.now.on .dot{background:var(--signal);box-shadow:0 0 0 7px rgba(255,176,0,.25)}
-.stop .b{padding-left:clamp(28px,4vw,56px);opacity:.3;transform:translateX(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.stop .b{padding-left:clamp(28px,4vw,56px);opacity:.7;transform:translateX(8px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .stop.on .b{opacity:1;transform:none}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);background:#fff}
 .badge.y{background:var(--signal);border-color:var(--signal)}
@@ -512,14 +512,14 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 .sec,.intro{scroll-margin-top:60px}
 .sec-head{position:relative;padding-top:clamp(22px,3vw,34px)}
-.sec-head::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ink) 0 64px,var(--rule) 64px);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--ease)}
+.sec-head::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ink) 0 64px,var(--rule) 64px);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
 .sec-head.in::before{transform:none}
 .intro{position:relative;padding:clamp(92px,12vh,124px) 0 0;overflow:hidden}
 .intro .home-glow{bottom:auto;top:52%;height:80vh;opacity:.7}
 .intro .wrap{position:relative}
 .intro .name{font-weight:820;font-variation-settings:"wdth" 70;letter-spacing:-.01em;line-height:.9;text-transform:uppercase;margin-bottom:clamp(28px,4vw,56px)}
 .intro .name .gap{width:.2em}
-.intro .ab-photo{animation:fu .9s var(--ease) .45s both}
+.intro .ab-photo{animation:fu .4s var(--ease) .1s both}
 .intro .ab-links{margin-top:34px;grid-template-columns:1fr 1fr}
 .strip{position:relative;display:flex;overflow:hidden;margin-top:clamp(56px,8vw,100px);padding:22px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);background:rgba(255,255,255,.7);
   -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -733,16 +733,51 @@ footer a{font-weight:600;color:var(--ink)}
 .pw-ink path.wet{stroke:#2d4fa6;transition:none}
 .pw-pen,.pw-shadow{will-change:transform}
 @media (prefers-reduced-motion:reduce){.pw{transition:none}}
+
+/* ===== section menu ===== */
+#top .wrap{justify-content:space-between}
+#top .nav{flex:none}
+.menu-open #top{background:#fff;border-bottom-color:var(--rule)}
+.mmenu{visibility:hidden}
+.menu-open .mmenu{visibility:visible}
+@media (min-width:901px){.mmenu{display:none}}
+@media (max-width:900px){#top .nav{display:none}#top .menu-btn{display:grid;flex:none}}
+@media (max-width:420px){.mark .mk-sep{display:none}.top .mark{flex-direction:column;align-items:flex-start;line-height:1.25}.mk-role{font-size:12.5px}}
+.cv-btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cv-btn.alt:hover,.cv-btn.alt:focus-visible{background:var(--signal)}
+/* ===== projects: inverter ===== */
+.proj{margin-bottom:clamp(64px,9vw,120px)}
+.proj-top,.proj-low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.proj-low{margin-top:clamp(28px,4vw,48px)}
+.proj h3{font-size:clamp(30px,3.6vw,48px);font-weight:820;font-variation-settings:"wdth" 118;line-height:1;letter-spacing:-.02em;margin:14px 0}
+.proj h4{font-size:18px;font-weight:700;margin:22px 0 6px}
+.proj-low h4{margin-top:0}
+.proj p{color:var(--slate);max-width:36em}
+.proj p+p{margin-top:12px}
+.proj figure{padding:clamp(12px,2vw,24px);border-radius:28px;background:var(--panel)}
+.proj figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--slate)}
+.wave{display:block;width:100%;height:auto}
+.wave text{font-family:var(--sans);font-size:14px;fill:var(--slate)}
+.wave .t{font-weight:650;fill:var(--ink)}
+.proj table{width:100%;border-collapse:collapse;font-size:15.5px}
+.proj th,.proj td{padding:10px 0;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.proj th:first-child{text-align:left;font-weight:500;white-space:normal}
+.proj thead th{font-size:14px;font-weight:600;color:var(--slate)}
+.proj td{font-variant-numeric:tabular-nums}
+@media (max-width:860px){.proj-top,.proj-low{grid-template-columns:minmax(0,1fr)}.wave text{font-size:18px}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="mark" href="#about" aria-label="Adam El Sakka, Electrical Engineer, back to the top">Adam El Sakka<span class="mk-sep" aria-hidden="true"></span><span class="mk-role">Electrical Engineer</span></a>
+    <a class="mark" href="#about" aria-label="Adam El Sakka, Electrical Engineering Student, back to the top">Adam El Sakka<span class="mk-sep" aria-hidden="true"></span><span class="mk-role">Electrical Engineering Student</span></a>
+    <nav class="nav" aria-label="Sections"><a href="#projects">Projects</a><a href="#education">Education</a><a href="#guides">Guides</a><a href="#contact">Contact</a></nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><i></i></button>
   </div>
   <div class="prog" id="prog"></div>
 </header>
+<nav class="mmenu" id="mmenu" aria-label="Sections"><a href="#projects">Projects</a><a href="#education">Education</a><a href="#guides">Guides</a><a href="#contact">Contact</a></nav>
 
 <main>
 
@@ -754,10 +789,10 @@ footer a{font-weight:600;color:var(--ink)}
     <div class="ab-grid">
       <figure class="ab-photo" oncontextmenu="return false"><div class="ph" role="img" aria-label="Adam El Sakka"></div><span class="ph-shield" aria-hidden="true"></span></figure>
       <div class="ab-text">
-        <p class="ab-lead fade-up" style="--d:.7s">I’m an electrical engineering student at Université Grenoble Alpes, electronics, energy systems, automatic control and space technology.</p>
-        <p class="fade-up" style="--d:.8s">I started engineering at Beirut Arab University, in Electrical Power and Machines Engineering. My first year was all foundations: electric circuits, classical physics, electricity and magnetism, calculus, linear algebra and differential equations.</p>
-        <p class="fade-up" style="--d:.88s">During that year I also worked as a private physics and maths tutor for the Lebanese Baccalaureate, teaching students in Lebanon and abroad, online and in person. Explaining hard ideas simply, week after week, changed how I learn them myself.</p>
-        <p class="rv">In 2026 I was accepted to Sorbonne Université, Université Grenoble Alpes and Université de Bretagne Occidentale. I chose Grenoble for its Electrical Energy and Control Engineering program, where I now study power electronics, automatic control, embedded systems and robotics, in French.</p>
+        <p class="ab-lead fade-up" style="--d:.15s">I’m an electrical engineering student at Université Grenoble Alpes, interested in electronics, energy systems, automatic control and space technology.</p>
+        <p class="fade-up" style="--d:.2s">I started engineering at Beirut Arab University, in Electrical Power and Machines Engineering. My first year was all foundations: electric circuits, classical physics, electricity and magnetism, calculus, linear algebra and differential equations.</p>
+        <p class="fade-up" style="--d:.25s">During that year I also worked as a private physics and maths tutor for the Lebanese Baccalaureate, teaching students in Lebanon and abroad, online and in person. Explaining hard ideas simply, week after week, changed how I learn them myself.</p>
+        <p class="rv">In 2026 I was accepted to Sorbonne Université, Université Grenoble Alpes and Université de Bretagne Occidentale. I chose Grenoble for its licence in electronics, electrical energy and automatic control (EEA), where I now study power electronics, electronic systems and digital logic, in French. I am also interested in automatic control, embedded systems and robotics.</p>
         <p class="rv">Alongside my studies, I have completed additional training in rocket science through the University of Michigan, MATLAB, Simulink, Simscape, control design and circuit simulation through MathWorks and Python through Cisco Networking Academy, and earned the CSWA certification from Dassault Systèmes.</p>
         <p class="rv">Over the years, I have built a collection of handwritten notes across several courses. I am now digitizing them to make these resources publicly available to students and anyone who may find them useful. I am also writing my first book, <i>Classical Physics</i>, aimed at students, scientists and engineers.</p>
         <div class="ab-actions rv">
@@ -765,7 +800,8 @@ footer a{font-weight:600;color:var(--ink)}
             <a href="https://www.linkedin.com/in/adam-el-sakka" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
             <a href="mailto:adamsakka18@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
           </div>
-          <a class="cv-btn" href="Adam_El_Sakka_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download my resume</a>
+          <a class="cv-btn" href="Adam_El_Sakka_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Resume (English)</a>
+          <a class="cv-btn alt" hreflang="fr" href="Adam_El_Sakka_CV_FR.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>CV (français)</a>
         </div>
       </div>
     </div>
@@ -808,8 +844,8 @@ footer a{font-weight:600;color:var(--ink)}
         <div class="d"><b>Aug 2026</b>to now<br>Grenoble, France</div><span class="dot"></span>
         <div class="b">
           <div class="org-row"><img class="lg lgx" src="logos/uga.png" alt="Université Grenoble Alpes logo" width="44" height="44" loading="lazy"><div><span class="badge y">Current</span><h3>Université Grenoble Alpes</h3></div></div>
-          <div class="deg">Bachelor of Engineering, Electrical Energy and Control Engineering<small>Énergie Électrique, Automatique</small></div>
-          <p>Pursuing a Bachelor of Engineering in Electrical Energy and Control Engineering.</p>
+          <div class="deg">Licence 2 EEA (Électronique, Énergie électrique, Automatique)<small>Second year of a three-year bachelor’s degree in electronics, electrical energy and automatic control</small></div>
+          <p>Studying power electronics, electronic systems, digital logic, mathematics and physics, taught in French.</p>
           <details><summary>Show the 7 courses <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4.5 6 8.5l4-4"/></svg></summary>
             <div class="tags" data-stagger><span class="tag">Energy Conversion II</span><span class="tag">Digital Information Systems I</span><span class="tag">Electronic Systems I</span><span class="tag">Mathematics for Engineers</span><span class="tag">Physics for Engineers</span><span class="tag">Ecological Transition and Sustainable Development</span><span class="tag">English</span></div>
           </details>
@@ -831,7 +867,7 @@ footer a{font-weight:600;color:var(--ink)}
     <div class="stage" id="stage"><ul class="ring" id="ring"></ul></div>
     <div class="ring-bar">
       <button class="rbtn" id="prev" aria-label="Previous certification"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button>
-      <span><b id="count">1</b> of <span id="countTotal">10</span></span>
+      <span><b id="count">1</b> of <span id="countTotal">9</span></span>
       <button class="rbtn" id="next" aria-label="Next certification"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
     </div>
     <div class="wrap"><div class="detail" aria-live="polite">
@@ -880,8 +916,42 @@ footer a{font-weight:600;color:var(--ink)}
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="split">Projects</h2></div>
-      <p class="rv">What I’m building right now.</p>
+      <p class="rv">What I’ve worked on, and what I’m building right now.</p>
     </div>
+    <article class="proj" id="project-inverter">
+      <div class="proj-top">
+        <div class="rv">
+          <span class="badge">Team lab, 2026</span>
+          <h3>Single-phase inverter simulation</h3>
+          <p>A power electronics lab at Université Grenoble Alpes, simulated in PSIM. The team compared three ways to control a full-bridge inverter. I worked on phase-shifted full-wave control, the part shown here.</p>
+          <h4>Problem</h4>
+          <p>Turn a DC source into a 230 V, 50 Hz output for an inductive load of 2.0 kW and 5.1 kVAR, and remove the third harmonic without high-frequency switching.</p>
+          <h4>Method</h4>
+          <p>I set the conduction angle to 120° per half-period, which cancels the third harmonic, so the two bridge legs are offset by 60°. A 230 V fundamental then needs a 295 V source. The load is equivalent to 3.53 Ω in series with 28.6 mH. I checked each calculated value against the PSIM measurements in steady state, after 40 ms.</p>
+        </div>
+        <figure class="rv"><svg class="wave" viewBox="0 0 600 340" role="img" aria-label="Output voltage switching between plus 295, 0 and minus 295 volts, and the nearly sinusoidal load current, over two 20 millisecond periods"><line x1="56" x2="584" y1="36" y2="36" stroke="#d3dceb"/><text x="48" y="40" text-anchor="end">+295</text><line x1="56" x2="584" y1="92" y2="92" stroke="#73829a"/><text x="48" y="96" text-anchor="end">0</text><line x1="56" x2="584" y1="148" y2="148" stroke="#d3dceb"/><text x="48" y="152" text-anchor="end">−295</text><text x="56" y="24" class="t">Output voltage (V)</text><line x1="56" x2="584" y1="188" y2="188" stroke="#d3dceb"/><text x="48" y="192" text-anchor="end">+40</text><line x1="56" x2="584" y1="244" y2="244" stroke="#73829a"/><text x="48" y="248" text-anchor="end">0</text><line x1="56" x2="584" y1="300" y2="300" stroke="#d3dceb"/><text x="48" y="304" text-anchor="end">−40</text><text x="56" y="176" class="t">Load current (A)</text><text x="56" y="320" text-anchor="middle">0</text><text x="188" y="320" text-anchor="middle">10</text><text x="320" y="320" text-anchor="middle">20</text><text x="452" y="320" text-anchor="middle">30</text><text x="584" y="320" text-anchor="end">40 ms</text><path d="M56 92.0H100.0V36.0H188.0V92.0H232.0V148.0H320.0V92.0H364.0V36.0H452.0V92.0H496.0V148.0H584" fill="none" stroke="#0b1b33" stroke-width="2.4" stroke-linejoin="round"/><path d="M56.0 294.8 L59.3 293.3 L62.6 291.8 L65.9 290.3 L69.2 288.9 L72.5 287.6 L75.8 286.2 L79.1 284.9 L82.4 283.7 L85.7 282.5 L89.0 281.3 L92.3 280.2 L95.6 279.1 L98.9 278.0 L102.2 274.6 L105.5 270.1 L108.8 265.8 L112.1 261.6 L115.4 257.5 L118.7 253.5 L122.0 249.7 L125.3 245.9 L128.6 242.3 L131.9 238.8 L135.2 235.4 L138.5 232.1 L141.8 228.9 L145.1 225.8 L148.4 222.8 L151.7 219.9 L155.0 217.1 L158.3 214.4 L161.6 211.7 L164.9 209.1 L168.2 206.6 L171.5 204.2 L174.8 201.9 L178.1 199.6 L181.4 197.4 L184.7 195.3 L188.0 193.2 L191.3 194.7 L194.6 196.2 L197.9 197.7 L201.2 199.1 L204.5 200.4 L207.8 201.8 L211.1 203.1 L214.4 204.3 L217.7 205.5 L221.0 206.7 L224.3 207.8 L227.6 208.9 L230.9 210.0 L234.2 213.4 L237.5 217.9 L240.8 222.2 L244.1 226.4 L247.4 230.5 L250.7 234.5 L254.0 238.3 L257.3 242.1 L260.6 245.7 L263.9 249.2 L267.2 252.6 L270.5 255.9 L273.8 259.1 L277.1 262.2 L280.4 265.2 L283.7 268.1 L287.0 270.9 L290.3 273.6 L293.6 276.3 L296.9 278.9 L300.2 281.4 L303.5 283.8 L306.8 286.1 L310.1 288.4 L313.4 290.6 L316.7 292.7 L320.0 294.8 L323.3 293.3 L326.6 291.8 L329.9 290.3 L333.2 288.9 L336.5 287.6 L339.8 286.2 L343.1 284.9 L346.4 283.7 L349.7 282.5 L353.0 281.3 L356.3 280.2 L359.6 279.1 L362.9 278.0 L366.2 274.6 L369.5 270.1 L372.8 265.8 L376.1 261.6 L379.4 257.5 L382.7 253.5 L386.0 249.7 L389.3 245.9 L392.6 242.3 L395.9 238.8 L399.2 235.4 L402.5 232.1 L405.8 228.9 L409.1 225.8 L412.4 222.8 L415.7 219.9 L419.0 217.1 L422.3 214.4 L425.6 211.7 L428.9 209.1 L432.2 206.6 L435.5 204.2 L438.8 201.9 L442.1 199.6 L445.4 197.4 L448.7 195.3 L452.0 193.2 L455.3 194.7 L458.6 196.2 L461.9 197.7 L465.2 199.1 L468.5 200.4 L471.8 201.8 L475.1 203.1 L478.4 204.3 L481.7 205.5 L485.0 206.7 L488.3 207.8 L491.6 208.9 L494.9 210.0 L498.2 213.4 L501.5 217.9 L504.8 222.2 L508.1 226.4 L511.4 230.5 L514.7 234.5 L518.0 238.3 L521.3 242.1 L524.6 245.7 L527.9 249.2 L531.2 252.6 L534.5 255.9 L537.8 259.1 L541.1 262.2 L544.4 265.2 L547.7 268.1 L551.0 270.9 L554.3 273.6 L557.6 276.3 L560.9 278.9 L564.2 281.4 L567.5 283.8 L570.8 286.1 L574.1 288.4 L577.4 290.6 L580.7 292.7 L584.0 294.8" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round"/></svg><figcaption>Steady-state waveforms, recalculated from the design values. The voltage has three levels, and the inductance smooths the current into a near-sine.</figcaption></figure>
+      </div>
+      <div class="proj-low">
+        <div class="rv">
+          <h4>Results</h4>
+          <div class="proj-tab"><table>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Calculated</th><th scope="col">PSIM</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Output voltage, RMS</th><td>241 V</td><td>240.8 V</td></tr>
+              <tr><th scope="row">Load current, RMS</th><td>23.8 A</td><td>23.84 A</td></tr>
+              <tr><th scope="row">Voltage THD</th><td>31 %</td><td>31.1 %</td></tr>
+              <tr><th scope="row">Current THD</th><td>5 %</td><td>5.0 %</td></tr>
+              <tr><th scope="row">Mean input current</th><td>6.8 A</td><td>6.82 A</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="rv">
+          <h4>What went wrong</h4>
+          <p>The usual PWM formula for the RMS input current gave 23.8 A, but the simulation showed 16.4 A. The formula fails here because, during the zero-voltage intervals, the load current circulates inside the bridge without passing through the source. The input current has to be measured directly.</p>
+          <p>PSIM also treats a MOSFET and its internal diode as one component, which hides the diode current. Adding an external antiparallel diode with a lower threshold voltage made the two currents measurable separately.</p>
+        </div>
+      </div>
+    </article>
     <div class="book-row">
       <div class="book-stage gridbg rv" id="bookStage" aria-label="My Classical Physics notes being written by hand, the book is still in progress">
         <svg class="pw" id="book" viewBox="0 18 600 600" role="img" aria-label="A fountain pen writing my Classical Physics notes on a notebook page">
@@ -940,14 +1010,14 @@ footer a{font-weight:600;color:var(--ink)}
     </div>
     <div class="notes">
       <div class="rv g-intro">
-        <h3>Written by hand, digitised by AI.</h3>
+        <h3>Written by hand, digitized by AI.</h3>
         <p>Over the years, I’ve built a collection of handwritten notes across different subjects and courses. I’m gradually digitizing and organizing them into clear, typeset study guides to make them accessible to anyone who might find them useful. This section showcases the process, from my original handwritten notes to their digital versions.</p>
       </div>
       <div class="scan rv" id="scan" style="--d:.1s">
         <div class="scan-stage">
           <div class="sheet" id="sheet" role="slider" tabindex="0" aria-label="Compare the handwritten page with the digital page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <img id="sHand" src="calculus/p01.jpg" alt="My handwritten calculus page">
-            <div class="s-dig"><img id="sDig" src="calculus/digital/d02.jpg" alt="The same page, digitised"></div>
+            <div class="s-dig"><img id="sDig" src="calculus/digital/d02.jpg" alt="The same page, digitized"></div>
             <span class="s-band" aria-hidden="true"></span>
             <span class="beam" id="beam" aria-hidden="true" data-pct="0%"></span>
             <span class="crn tl"></span><span class="crn tr"></span><span class="crn bl"></span><span class="crn br"></span>
@@ -1000,7 +1070,7 @@ footer a{font-weight:600;color:var(--ink)}
 <div class="cpage lib" id="lib" role="dialog" aria-modal="true" aria-labelledby="libTitle" hidden>
   <header class="top solid lib-top">
     <div class="wrap">
-      <a class="mark" href="#guides" id="libHome" aria-label="Adam El Sakka, Electrical Engineer, back to the site">Adam El Sakka<span class="mk-sep" aria-hidden="true"></span><span class="mk-role">Electrical Engineer</span></a>
+      <a class="mark" href="#guides" id="libHome" aria-label="Adam El Sakka, Electrical Engineering Student, back to the site">Adam El Sakka<span class="mk-sep" aria-hidden="true"></span><span class="mk-role">Electrical Engineering Student</span></a>
     </div>
   </header>
   <div class="cp-in lib-in">
@@ -1072,7 +1142,12 @@ setTimeout(() => document.querySelectorAll('[data-count]').forEach(el => { const
 
 /* ================= scroll: progress, header, spy, reveals ================= */
 const topEl = $('top'), prog = $('prog');
-const spyLinks = [...document.querySelectorAll('.nav a')];
+const spyLinks = [...document.querySelectorAll('#top .nav a, .mmenu a')];
+const menuBtn = $('menuBtn');
+function setMenu(on){ document.body.classList.toggle('menu-open', on); menuBtn.setAttribute('aria-expanded', on); }
+menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('mmenu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')){ setMenu(false); menuBtn.focus(); } });
 function onScroll(){
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
@@ -1085,7 +1160,7 @@ document.querySelectorAll('.split').forEach(el => {
   const words = el.textContent.trim().split(/\s+/);
   el.innerHTML = words.map((w, k) => `<span class="w"><span style="--i:${k}">${w}</span></span>`).join(' ');
 });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px 10% 0px' });
 document.querySelectorAll('.rv,.split').forEach(el => io.observe(el));
 
 /* education + experience: scroll-drawn paths */
@@ -1114,11 +1189,10 @@ const ARTS = {
   matlab(){ let d = ''; for (let x = 0; x <= 300; x += 3){ const t = x / 300 * 10; d += (x ? ' L' : 'M') + (50 + x) + ' ' + (120 - Math.exp(-t * .28) * Math.cos(t * 2.2) * 70).toFixed(1); }
     return svgA(`<rect x="50" y="40" width="300" height="160" fill="#fff" stroke="${NAVY}" stroke-width="2"/><line x1="50" y1="120" x2="350" y2="120" stroke="#d3dceb"/><path d="${d}" fill="none" stroke="${SIG}" stroke-width="4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${NAVY}" stroke-width="1" opacity=".4"/>`); },
   orbit(){ return svgA(`<ellipse cx="200" cy="125" rx="160" ry="52" fill="none" stroke="${NAVY}" stroke-width="2" transform="rotate(-12 200 125)"/><ellipse cx="200" cy="125" rx="100" ry="32" fill="none" stroke="${NAVY}" stroke-width="1.5" stroke-dasharray="5 5" transform="rotate(-12 200 125)"/><circle cx="200" cy="125" r="40" fill="${SIG}" stroke="${NAVY}" stroke-width="2"/><path d="M280 140 C 310 120 325 95 330 72" fill="none" stroke="${NAVY}" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/><g transform="translate(332 62) rotate(35)"><path d="M0 -16 L6 5 L0 2 L-6 5Z" fill="#fff" stroke="${NAVY}" stroke-width="1.8" stroke-linejoin="round"/></g>`); },
-  sat(){ return svgA(`<line x1="60" y1="190" x2="350" y2="190" stroke="${NAVY}" stroke-width="2"/><line x1="80" y1="210" x2="80" y2="40" stroke="${NAVY}" stroke-width="2"/><path d="M80 190 L320 190 L320 60 Z" fill="${SIG}" stroke="${NAVY}" stroke-width="2" stroke-linejoin="round"/><path d="M300 190 V170 H320" fill="none" stroke="${NAVY}" stroke-width="1.6"/><path d="M122 190 A42 42 0 0 0 117 170" fill="none" stroke="${NAVY}" stroke-width="1.6"/><text x="130" y="181" font-family="IBM Plex Mono, monospace" font-size="16" fill="${NAVY}">θ</text>`); },
   delf(){ return svgA(`<path d="M70 50 H330 a14 14 0 0 1 14 14 V150 a14 14 0 0 1 -14 14 H150 L110 200 L114 164 H70 a14 14 0 0 1 -14 -14 V64 a14 14 0 0 1 14 -14Z" fill="${SIG}" stroke="${NAVY}" stroke-width="2" stroke-linejoin="round"/><text x="200" y="122" text-anchor="middle" font-family="Archivo, sans-serif" font-style="italic" font-weight="700" font-size="38" fill="${NAVY}">Bonjour</text>`); }
 };
-const CERTIMG = {python:'certs/python.jpg', rocket:'certs/rocket.jpg', cswa:'certs/cswa.jpg', matlab:'certs/matlab.jpg', simulink:'certs/simulink.jpg', simscape:'certs/simscape.jpg', circuits:'certs/circuits.jpg', controls:'certs/controls.jpg', sat:'certs/sat.jpg'};
-const LOGOS = {cisco:'logos/cisco.png', umich:'logos/umich.png', dassault:'logos/dassault.png', mathworks:'logos/mathworks.png', collegeboard:'logos/collegeboard.png', ifl:'logos/ifl.png'};
+const CERTIMG = {python:'certs/python.jpg', rocket:'certs/rocket.jpg', cswa:'certs/cswa.jpg', matlab:'certs/matlab.jpg', simulink:'certs/simulink.jpg', simscape:'certs/simscape.jpg', circuits:'certs/circuits.jpg', controls:'certs/controls.jpg'};
+const LOGOS = {cisco:'logos/cisco.png', umich:'logos/umich.png', dassault:'logos/dassault.png', mathworks:'logos/mathworks.png', ifl:'logos/ifl.png'};
 const lgx = (k, cls) => `<img class="lg ${cls === undefined ? 'xs' : cls}" src="${LOGOS[k]}" alt="" width="22" height="22">`;
 const CERTS = [
   { name:'Control Design Onramp with Simulink', by:'MathWorks', date:'Dec 2026', id:'', art:'matlab', logo:'mathworks', slug:'controls', skills:['Control design','PID control','Simulink','Linearization'] },
@@ -1129,7 +1203,6 @@ const CERTS = [
   { name:'SOLIDWORKS Design Associate (CSWA)', by:'Dassault Systèmes', date:'Nov 2026', id:'C-WJTZ2SLF5Y', art:'cad', logo:'dassault', slug:'cswa', skills:['SOLIDWORKS','3D modeling','Assemblies','Engineering drawings'] },
   { name:'MATLAB Onramp', by:'MathWorks', date:'Jul 2026', id:'', art:'matlab', logo:'mathworks', slug:'matlab', skills:['MATLAB','Arrays and matrices','Data visualization','Data analysis'] },
   { name:'Rocket Science 101 Specialization', by:'University of Michigan, Coursera', date:'Jul 2026', id:'MBLQOVFHSK82', art:'orbit', logo:'umich', slug:'rocket', skills:['Orbital mechanics','Propulsion','Aerospace engineering','Applied mathematics'] },
-  { name:'SAT', by:'College Board', date:'Dec 2024', id:'', art:'sat', logo:'collegeboard', slug:'sat', skills:['Advanced mathematics','Algebra','Geometry','Trigonometry'] },
   { name:'DELF B2', by:'Institut français du Liban', date:'Dec 2024', id:'', art:'delf', logo:'ifl', slug:'delf', skills:['French','Written communication','Reading comprehension'] }
 ];
 let uid = 0; const uniq = s => { const u = '_' + (++uid); return s.replace(/id="([\w-]+)"/g, 'id="$1' + u + '"').replace(/url\(#([\w-]+)\)/g, 'url(#$1' + u + ')'); };
@@ -1565,16 +1638,16 @@ function scanTick(dt){
   if (sT < S_LOCK){ setState('', 'Handwritten page'); }
   else if (sT < S_START){ sheet.classList.add('flat', 'lock'); setState('busy', 'Finding the page edges'); }
   else if (sT < S_START + S_DUR){ const x = (sT - S_START) / S_DUR; setP(x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2); sheet.style.setProperty('--bo', 1); setState('busy', 'Scanning and typesetting'); }
-  else if (sT < S_START + S_DUR + S_HOLD){ setP(1); sheet.style.setProperty('--bo', Math.max(0, 1 - (sT - S_START - S_DUR) * 3)); sheet.classList.remove('lock'); setState('done', 'Digitised'); }
+  else if (sT < S_START + S_DUR + S_HOLD){ setP(1); sheet.style.setProperty('--bo', Math.max(0, 1 - (sT - S_START - S_DUR) * 3)); sheet.classList.remove('lock'); setState('done', 'Digitized'); }
   else loadPair((sK + 1) % CHAPTERS.length, true);
 }
 function stopAuto(){ sAuto = false; sheet.classList.add('flat'); sheet.classList.remove('lock'); }
-function scrub(e){ const r = sheet.getBoundingClientRect(); setP(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))); sheet.style.setProperty('--bo', 1); setState(sP > .98 ? 'done' : '', sP > .98 ? 'Digitised' : sP < .02 ? 'Handwritten page' : 'Comparing'); }
+function scrub(e){ const r = sheet.getBoundingClientRect(); setP(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))); sheet.style.setProperty('--bo', 1); setState(sP > .98 ? 'done' : '', sP > .98 ? 'Digitized' : sP < .02 ? 'Handwritten page' : 'Comparing'); }
 sheet.addEventListener('pointerdown', e => { stopAuto(); sDragging = true; try { sheet.setPointerCapture(e.pointerId); } catch (_) {} scrub(e); });
 sheet.addEventListener('pointermove', e => { if (sDragging) scrub(e); });
 const sUp = () => { if (!sDragging) return; sDragging = false; sheet.style.setProperty('--bo', 0); };
 sheet.addEventListener('pointerup', sUp); sheet.addEventListener('pointercancel', sUp);
-sheet.addEventListener('keydown', e => { const k = { ArrowDown:.1, ArrowRight:.1, ArrowUp:-.1, ArrowLeft:-.1 }[e.key]; if (k === undefined) return; e.preventDefault(); stopAuto(); setP(Math.max(0, Math.min(1, sP + k))); setState(sP > .98 ? 'done' : '', sP > .98 ? 'Digitised' : 'Comparing'); });
+sheet.addEventListener('keydown', e => { const k = { ArrowDown:.1, ArrowRight:.1, ArrowUp:-.1, ArrowLeft:-.1 }[e.key]; if (k === undefined) return; e.preventDefault(); stopAuto(); setP(Math.max(0, Math.min(1, sP + k))); setState(sP > .98 ? 'done' : '', sP > .98 ? 'Digitized' : 'Comparing'); });
 sPick.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; sAuto = true; loadPair(+b.dataset.k, true); });
 new IntersectionObserver(es => es.forEach(e => scanVisible = e.isIntersecting), { threshold: .3 }).observe(sheet);
 loadPair(0, true);
@@ -1657,15 +1730,6 @@ const CP = {
     progress:['Course Overview','Commands','MATLAB Desktop and Editor','Vectors and Matrices','Array Indexing and Modification','Array Calculations','Function Calls','Documentation','Plots','Data Import','Logical Arrays','Programming','Final Project','Conclusion'],
     skills:['MATLAB','Arrays and matrices','Mathematical computations','Data visualization','Data analysis']
   },
-  sat: {
-    kick:'College Board', logo:'collegeboard', title:'SAT',
-    meta:[['Test date','7 December 2024'],['Grade','12'],['Total score','1100 of 1600'],['Percentile','63rd']],
-    doc:'certs/full/sat.jpg', docs:[['certs/full/sat.jpg','Score report (record locator hidden)']],
-    about:'The digital SAT, taken in December 2024 in grade 12. Percentiles compare with 12th-grade test takers from the past three years who scored the same as or below me.',
-    scores:[['Total score','1100','400–1600 · 63rd percentile · range 1060–1140'],['Math','620','200–800 · 81st percentile'],['Reading and Writing','480','200–800 · 38th percentile']],
-    domains:[['Algebra','610–670',.78],['Advanced Math','610–670',.78],['Problem-Solving and Data Analysis','470–540',.55],['Geometry and Trigonometry','680–800',.92],['Information and Ideas','490–540',.58],['Craft and Structure','420–480',.45],['Expression of Ideas','420–480',.45],['Standard English Conventions','490–540',.58]],
-    skills:['Advanced mathematics','Algebra','Geometry','Trigonometry','Data analysis']
-  },
   delf: {
     kick:'Institut français du Liban', logo:'ifl', title:'DELF B2',
     meta:[['Issued','December 2024'],['Level','B2, upper intermediate'],['Language','French'],['Awarded through','Institut français du Liban']],
@@ -1673,7 +1737,7 @@ const CP = {
     skills:['French','Written communication','Reading comprehension','Oral comprehension']
   }
 };
-const ORDER = ['controls','circuits','simscape','simulink','python','cswa','matlab','rocket','sat','delf'];
+const ORDER = ['controls','circuits','simscape','simulink','python','cswa','matlab','rocket','delf'];
 const cpage = $('cpage'), cpBody = $('cpBody');
 let cpOpen = false, cpReturn = 0;
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
@@ -1748,6 +1812,8 @@ const where = $('where'), whereT = $('whereT'); let wCur = -1;
 window.__whereTick = function(){
   let cur = -1; WSEC.forEach((w, k) => { if (w.el.getBoundingClientRect().top < innerHeight * .45) cur = k; });
   const talk = $('contact').getBoundingClientRect().top < innerHeight * .7;
+  const here = talk ? 'contact' : cur >= 0 ? WSEC[cur].el.id : '';
+  spyLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + here));
   where.classList.toggle('on', cur >= 0 && !talk && !cpOpen && !libOpen);
   if (cur >= 0 && cur !== wCur){ wCur = cur; whereT.classList.add('sw'); setTimeout(() => { whereT.textContent = WSEC[cur].t; whereT.classList.remove('sw'); }, reduce ? 0 : 160); }
 };
