@@ -269,32 +269,55 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .chap b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--mute)}
 .chap span:last-child{font-size:13.5px;color:var(--mute)}
 @media (max-width:860px){.notes{grid-template-columns:1fr}.stack{aspect-ratio:4/3}}
-.reader{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#0b1b33;color:#fff;opacity:0;transition:opacity .35s var(--ease)}
+.reader{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#e6ecf5;color:var(--ink);opacity:0;transition:opacity .25s}
 .reader[hidden]{display:none}
 .reader.on{opacity:1}
-.r-top{display:flex;align-items:center;gap:16px;padding:12px var(--edge);border-bottom:1px solid rgba(255,255,255,.12)}
+.r-top{position:relative;z-index:3;display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;background:#fff;border-bottom:1px solid var(--rule)}
 .r-title{min-width:0;flex:1}
-.r-title b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-variation-settings:"wdth" 115;font-size:17px}
-.r-title span{display:block;font-size:14px;color:#b6c3d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r-count{font-family:var(--mono);font-size:14px;white-space:nowrap}
-.r-btn{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;transition:background-color .2s,border-color .2s}
-.r-btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
-.r-btn:disabled{opacity:.25;pointer-events:none}
-.r-btn svg{width:16px;height:16px}
-.r-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);padding:16px var(--edge);touch-action:pan-y}
-.r-page{height:100%;max-width:100%;min-width:0;display:flex;align-items:center;justify-content:center}
-.r-page img{max-height:100%;max-width:100%;border-radius:6px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);cursor:zoom-in;transition:opacity .2s,transform .35s var(--ease)}
-.r-page img.fade{opacity:0;transform:scale(.98)}
-.r-page.zoom{overflow:auto;align-items:flex-start;justify-content:flex-start}
-.r-page.zoom img{max-width:none;max-height:none;width:min(1240px,180%);cursor:zoom-out}
-.r-bar{height:3px;background:rgba(255,255,255,.12)}
-.r-bar i{display:block;height:100%;width:0;background:var(--signal);transition:width .35s var(--ease)}
-.r-thumbs{display:flex;gap:8px;padding:12px var(--edge) 16px;overflow-x:auto}
-.r-thumbs button{flex:none;width:46px;aspect-ratio:1240/1755;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:pointer;opacity:.45;background:#223;transition:opacity .2s,transform .2s}
-.r-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
-.r-thumbs button:hover{opacity:.85;transform:translateY(-3px)}
-.r-thumbs button.on{opacity:1;outline:2.5px solid var(--signal);outline-offset:1px}
-@media (max-width:700px){.r-stage>.r-btn{position:absolute;bottom:20px;z-index:2}.r-stage>.r-prev{left:20px}.r-stage>.r-next{right:20px}.r-stage{padding-bottom:84px}}
+.r-title b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:16px;line-height:1.3}
+.r-title span{display:block;font-size:13.5px;line-height:1.35;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-btn{flex:none;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:12px;border:0;background:transparent;color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s}
+.r-btn:hover{background:var(--panel)}
+.r-btn:disabled{opacity:.3;pointer-events:none}
+.r-btn svg{width:18px;height:18px;flex:none}
+.r-lang{flex:none;display:flex;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.r-lang[hidden]{display:none}
+.r-lang button{height:42px;padding:0 12px;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}
+.r-lang button svg{width:26px;height:18px;border-radius:3px;opacity:.45}
+.r-lang button.on{background:var(--signal-soft)}
+.r-lang button.on svg{opacity:1}
+.r-lang button+button{border-left:1px solid var(--rule)}
+.r-body{flex:1;min-height:0;display:flex;position:relative}
+.r-toc{flex:none;width:290px;overflow-y:auto;overscroll-behavior:contain;padding:14px 10px 24px;background:#fff;border-right:1px solid var(--rule)}
+.r-toc button{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;width:100%;min-height:44px;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 15px/1.35 var(--sans);text-align:left;cursor:pointer}
+.r-toc button:hover{background:var(--panel)}
+.r-toc button.on{background:var(--signal-soft);font-weight:700}
+.r-toc small{font:500 13px var(--mono);color:var(--slate)}
+.r-stage{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;outline:none;-webkit-overflow-scrolling:touch}
+.r-pages{width:calc(var(--pw,800px) + 24px);margin:0 auto;padding:12px}
+.r-pages img{display:block;width:100%;height:auto;aspect-ratio:1240/1754;margin:0 0 12px;background:#fff;box-shadow:0 1px 4px rgba(11,27,51,.16)}
+.r-tools{flex:none;display:flex;align-items:center;gap:2px}
+.r-tools .r-ctoc{display:none}
+.r-goto{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;padding:0 8px}
+.r-goto input{width:46px;height:36px;border:1px solid var(--rule);border-radius:9px;text-align:center;font:600 16px var(--sans);color:var(--ink);background:#fff}
+.r-zoom{min-width:52px;text-align:center;font-size:14px;color:var(--slate)}
+.reader :focus-visible{outline:2.5px solid var(--signal);outline-offset:-2px}
+.r-stage:focus-visible{outline:none}
+@media (max-width:860px){
+.r-top{position:static;height:58px;padding:0 6px;gap:6px}
+.r-lang button{padding:0 9px}
+.r-tools{position:absolute;left:0;right:0;bottom:0;z-index:3;height:56px;padding:0 6px;background:#fff;border-top:1px solid var(--rule);justify-content:space-between}
+.r-tools .r-ctoc{display:inline-flex}
+.r-zoom{display:none}
+.r-body{margin-bottom:56px}
+.r-toc{position:absolute;inset:0;width:auto;z-index:2;border:0;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.reader.toc .r-toc{visibility:visible;opacity:1}
+.reader.toc .r-ctoc{background:var(--signal-soft)}
+.r-toc button{min-height:50px;font-size:16px;padding:13px 10px}
+.r-pages{width:calc(var(--pw,360px) + 12px);padding:6px}
+.r-pages img{margin-bottom:8px;aspect-ratio:1010/1754;object-fit:cover}
+}
+@media (max-width:400px){.r-pdf span{display:none}}
 
 .lb{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:clamp(16px,5vw,64px);background:rgba(11,27,51,.88);backdrop-filter:blur(8px);opacity:0;transition:opacity .3s var(--ease)}
 .lb[hidden]{display:none}.lb.on{opacity:1}
@@ -442,10 +465,6 @@ body.is-home{overflow:hidden}
 .scan-pick button:hover:not(.on){background:var(--signal-soft);border-color:var(--signal)}
 .scan-note{margin-top:10px;font-size:13.5px;color:var(--mute)}
 .read-btns{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
-.r-seg{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
-.r-seg button{height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#cdd7e6;font-size:14px;font-weight:600;cursor:pointer}
-.r-seg button.on{background:var(--signal);color:var(--ink)}
-@media (max-width:700px){.r-seg button{padding:0 10px;font-size:13px}.r-title span{display:none}}
 
 /* ---------- about (photo + story) ---------- */
 .ab-title{font-size:clamp(64px,9vw,132px);line-height:.9;font-weight:820;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:clamp(28px,4vw,52px);animation:fu .8s var(--ease) both}
@@ -674,7 +693,6 @@ footer a{font-weight:600;color:var(--ink)}
 .g-btns .btn{padding:0 20px;white-space:nowrap}
 .guide h2{line-height:1.2;margin-top:10px}
 @media (max-width:820px){.guide{padding:16px 16px 20px;border-radius:20px}.g-btns{max-width:none}.g-cover{max-width:240px}.guide p{margin-top:8px;font-size:16px;line-height:1.55}}
-@media (max-width:700px){.r-title b{font-size:16px;font-variation-settings:"wdth" 100}}
 @media (max-width:370px){.g-btns{gap:8px}.g-btns .btn{padding:0 12px;gap:7px;font-size:14.5px}.g-btns .btn.line svg{display:none}}
 .lc-body p.lc-meta{display:flex;align-items:center}.lc-meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.lc-meta i{font-style:normal}.lc-meta .flags{flex:none}
 @media (max-width:600px){.lc-meta i{display:none}}
@@ -927,20 +945,22 @@ footer a{font-weight:600;color:var(--ink)}
 </div>
 <div class="where" id="where" aria-hidden="true"><b id="whereN"></b><span id="whereT">Education</span></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate" hidden><button class="r-btn lb-x" id="lbX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3 3 13"/></svg></button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
-<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Calculus notes" hidden>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Guide" hidden>
   <div class="r-top">
-    <div class="r-title"><b id="rTitle">Calculus</b><span id="rChap"></span></div>
-    
-    <div class="r-count"><span id="rNum">1</span> / <span id="rTot">34</span></div>
-    <button class="r-btn" id="rClose" aria-label="Close notes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    <button class="r-btn" id="rClose" aria-label="Back to the library"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button>
+    <div class="r-title"><b id="rTitle"></b><span id="rChap"></span></div>
+    <div class="r-tools">
+      <button class="r-btn r-ctoc" id="rTocBtn" aria-expanded="false" aria-controls="rToc"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span id="rTocTxt">Contents</span></button>
+      <label class="r-goto"><input id="rNum" inputmode="numeric" autocomplete="off" aria-label="Go to page" value="1"><span>/ <span id="rTot"></span></span></label>
+      <div><button class="r-btn" id="rOut" aria-label="Zoom out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/></svg></button><span class="r-zoom" id="rZoom">100%</span><button class="r-btn" id="rIn" aria-label="Zoom in"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></div>
+    </div>
+    <div class="r-lang" id="rLang" role="group" aria-label="Language"></div>
+    <a class="r-btn r-pdf" id="rPdf" target="_blank" rel="noopener" aria-label="Open the PDF"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4zM9.5 1.5V5H13"/></svg><span>PDF</span></a>
   </div>
-  <div class="r-stage" id="rStage">
-    <button class="r-btn r-prev" id="rPrev" aria-label="Previous page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button>
-    <div class="r-page" id="rPage"><img id="rImg" alt=""></div>
-    <button class="r-btn r-next" id="rNext" aria-label="Next page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+  <div class="r-body">
+    <nav class="r-toc" id="rToc" aria-label="Contents"></nav>
+    <div class="r-stage" id="rStage" tabindex="0"><div class="r-pages" id="rPages"></div></div>
   </div>
-  <div class="r-bar"><i id="rBar"></i></div>
-  <div class="r-thumbs" id="rThumbs"></div>
 </div>
 
 <script>
@@ -1276,39 +1296,55 @@ const GUIDES = {
   },/*E:hc*/
   /*NEW*/
 };
-const reader = $('reader'), rImg = $('rImg'), rPage = $('rPage'), rThumbs = $('rThumbs');
-let guide = 'calc', mode = 'dig', page = 1, lastFocus = null, thumbs = [];
+const reader = $('reader'), rStage = $('rStage'), rPages = $('rPages'), rToc = $('rToc');
+const small = matchMedia('(max-width:860px)');
+let guide = 'calc', mode = 'dig', page = 1, zoom = 1, lastFocus = null, rTick = 0;
 const G = () => GUIDES[guide];
-const contentsLabel = () => mode === 'fr' ? 'Table des matières' : 'Table of contents';
 const ed = () => G().ED[mode];
-function buildThumbs(){
-  rThumbs.innerHTML = Array.from({ length: ed().pages }, (_, i) => `<button data-p="${i+1}" aria-label="Page ${i+1}"><img src="${ed().src(i+1, 1)}" alt="" loading="lazy"></button>`).join('');
-  thumbs = [...rThumbs.children];
-  $('rTot').textContent = ed().pages; $('rTitle').textContent = ed().title;
+const chapAt = (p, m = mode) => G().CH.reduce((b, c) => (p >= c[m] && (!b || c[m] >= b[m])) ? c : b, null);
+const step = () => rPages.children.length > 1 ? rPages.children[1].offsetTop - rPages.children[0].offsetTop : 1;
+function goPage(p){ p = Math.max(1, Math.min(ed().pages, p)); rStage.scrollTop = (p - 1) * step(); showPage(p); }
+function showPage(p){
+  page = p; const fr = mode === 'fr', ch = chapAt(p);
+  $('rChap').textContent = ch ? `${fr ? 'Chapitre' : 'Chapter'} ${ch.n}: ${fr ? ch.tfr : ch.title}`.replace(': ', fr ? ' : ' : ': ') : p > 1 ? (fr ? 'Table des matières' : 'Table of contents') : (fr ? 'Page de titre' : 'Cover');
+  if (document.activeElement !== $('rNum')) $('rNum').value = p;
+  $('rPdf').href = (fr ? G().fr.pdf : G().pdf) + (p > 1 ? '#page=' + p : '');
+  for (const b of rToc.children) b.classList.toggle('on', +b.dataset.p === (ch ? ch[mode] : 0));
 }
-const preload = p => { if (p >= 1 && p <= ed().pages){ const im = new Image(); im.src = ed().src(p); } };
-function setPage(p){
-  p = Math.max(1, Math.min(ed().pages, p));
-  const swap = () => {
-    page = p; rImg.src = ed().src(p); rImg.alt = `${ed().title}, page ${p} of ${ed().pages}`;
-    const ch = G().CH.reduce((b, c) => (p >= c[mode] && (!b || c[mode] >= b[mode])) ? c : b, null);
-    $('rChap').textContent = ch ? (mode === 'fr' ? `Chapitre ${ch.n} : ${ch.tfr}` : `Chapter ${ch.n}: ${ch.title}`) : (p > 1 && mode !== 'hand' ? contentsLabel() : mode === 'fr' ? 'Page de titre' : G().intro); $('rNum').textContent = p;
-    $('rBar').style.width = (p / ed().pages * 100) + '%'; $('rPrev').disabled = p === 1; $('rNext').disabled = p === ed().pages;
-    thumbs.forEach((b, i) => b.classList.toggle('on', i + 1 === p));
-    const tb = thumbs[p - 1]; rThumbs.scrollLeft = tb.offsetLeft - rThumbs.clientWidth / 2 + tb.offsetWidth / 2;
-    rPage.classList.remove('zoom'); preload(p + 1); preload(p - 1);
-    const done = () => rImg.classList.remove('fade'); if (rImg.complete) requestAnimationFrame(done); else rImg.onload = done;
-  };
-  if (reduce || reader.hidden){ swap(); return; }
-  rImg.classList.add('fade'); setTimeout(swap, 160);
+function fitPages(z){
+  const h = rStage.scrollHeight, y = (rStage.scrollTop + rStage.clientHeight / 2) / h, x = (rStage.scrollLeft + rStage.clientWidth / 2) / rStage.scrollWidth;
+  zoom = Math.max(.5, Math.min(3, z));
+  const base = small.matches ? rStage.clientWidth - 12 : Math.min(900, rStage.clientWidth - 48);
+  rPages.style.setProperty('--pw', Math.round(base * zoom) + 'px');
+  $('rZoom').textContent = Math.round(zoom * 100) + '%'; $('rOut').disabled = zoom <= .5; $('rIn').disabled = zoom >= 3;
+  rStage.scrollTop = y * rStage.scrollHeight - rStage.clientHeight / 2; rStage.scrollLeft = x * rStage.scrollWidth - rStage.clientWidth / 2;
+}
+const tocOpen = on => { reader.classList.toggle('toc', on); $('rTocBtn').setAttribute('aria-expanded', on); };
+function buildReader(p){
+  const e = ed(), fr = mode === 'fr';
+  rPages.lang = fr ? 'fr' : 'en'; $('rTitle').textContent = e.title.replace(/, [^,]*(edition|édition)[^,]*$/, ''); $('rTot').textContent = e.pages; $('rTocTxt').textContent = fr ? 'Sommaire' : 'Contents';
+  rPages.innerHTML = Array.from({ length: e.pages }, (_, i) => `<img src="${e.src(i + 1)}" alt="${e.title}, page ${i + 1}" width="1240" height="1754" loading="lazy" decoding="async">`).join('');
+  rToc.innerHTML = G().CH.map(c => `<button data-p="${c[mode]}"><small>${c.n}</small><span>${fr ? c.tfr : c.title}</span><small>${c[mode]}</small></button>`).join('');
+  $('rLang').hidden = !G().ED.fr;
+  $('rLang').innerHTML = G().ED.fr ? `<button data-m="dig" class="${fr ? '' : 'on'}" aria-pressed="${!fr}" aria-label="English">${FLAG.en}</button><button data-m="fr" class="${fr ? 'on' : ''}" aria-pressed="${fr}" aria-label="Français">${FLAG.fr}</button>` : '';
+  fitPages(zoom); goPage(p);
 }
 function setMode(m){
   if (m === mode) return;
-  const ch = [...G().CH].reverse().find(c => page >= c[mode]);
-  mode = m; buildThumbs(); setPage(ch ? ch[m] : 1);
+  const ch = chapAt(page), p = ch ? ch[m] + page - ch[mode] : page; mode = m;
+  const next = ch && G().CH.map(c => c[m]).filter(q => q > ch[m]).sort((a, b) => a - b)[0];
+  buildReader(next ? Math.min(p, next - 1) : p);
 }
-function openReader(p, m, g){ lastFocus = document.activeElement; guide = GUIDES[g] ? g : 'calc'; mode = m === 'fr' && G().ED.fr ? 'fr' : 'dig'; rImg.lang = mode === 'fr' ? 'fr' : 'en'; reader.setAttribute('aria-label', `${G().name} notes`); buildThumbs(); reader.hidden = false; document.body.style.overflow = 'hidden'; setPage(p); requestAnimationFrame(() => reader.classList.add('on')); $('rClose').focus(); }
-function closeReader(){ reader.classList.remove('on'); document.body.style.overflow = (cpOpen || libOpen) ? 'hidden' : ''; setTimeout(() => reader.hidden = true, 350); if (lastFocus) lastFocus.focus(); }
+function openReader(p, m, g){
+  lastFocus = document.activeElement; guide = GUIDES[g] ? g : 'calc'; mode = m === 'fr' && G().ED.fr ? 'fr' : 'dig'; zoom = 1;
+  reader.setAttribute('aria-label', `${G().name} guide`); tocOpen(false); reader.hidden = false; document.body.style.overflow = 'hidden';
+  buildReader(p); requestAnimationFrame(() => reader.classList.add('on')); rStage.focus({ preventScroll: true });
+  history.pushState({ reader: 1 }, '');
+}
+/* closing goes through history, so the phone's Back button closes the reader too */
+function closeReader(){ if (history.state && history.state.reader) history.back(); else hideReader(); }
+function hideReader(){ if (!reader.classList.contains('on')) return; reader.classList.remove('on'); document.body.style.overflow = (cpOpen || libOpen) ? 'hidden' : ''; setTimeout(() => { reader.hidden = true; rPages.innerHTML = ''; }, 250); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+addEventListener('popstate', () => { if (!reader.hidden) hideReader(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
 const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] }, { id:'highschool', name:'High School', guides:['hm', 'hp', 'hc'] } ];
@@ -1396,15 +1432,24 @@ libQ.addEventListener('input', () => renderLib(...libPath.map((v, k) => k === 0 
 libQ.addEventListener('keydown', e => { if (e.key === 'Escape' && libQ.value){ e.stopPropagation(); libQ.value = ''; libQ.dispatchEvent(new Event('input')); } });
 libView.addEventListener('click', e => { if (e.target.closest('a.lcard') && libQ.value){ libQ.value = ''; } });
 $('rClose').addEventListener('click', closeReader);
-$('rPrev').addEventListener('click', () => setPage(page - 1));
-$('rNext').addEventListener('click', () => setPage(page + 1));
-rThumbs.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) setPage(+b.dataset.p); });
-let swiped = false;
-rImg.addEventListener('click', () => { if (swiped){ swiped = false; return; } rPage.classList.toggle('zoom'); });
-addEventListener('keydown', e => { if (reader.hidden) return; if (e.key === 'Escape') closeReader(); if (e.key === 'ArrowRight'){ e.stopImmediatePropagation(); setPage(page + 1); } if (e.key === 'ArrowLeft'){ e.stopImmediatePropagation(); setPage(page - 1); } }, true);
-let rsx = null;
-$('rStage').addEventListener('pointerdown', e => { if (!rPage.classList.contains('zoom')) rsx = e.clientX; });
-$('rStage').addEventListener('pointerup', e => { if (rsx === null) return; const dx = e.clientX - rsx; rsx = null; if (Math.abs(dx) > 50){ swiped = true; setTimeout(() => swiped = false, 300); setPage(page + (dx < 0 ? 1 : -1)); } });
+$('rOut').addEventListener('click', () => fitPages(zoom - .25));
+$('rIn').addEventListener('click', () => fitPages(zoom + .25));
+$('rLang').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); });
+$('rTocBtn').addEventListener('click', () => tocOpen(!reader.classList.contains('toc')));
+rToc.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b){ tocOpen(false); goPage(+b.dataset.p); } });
+$('rNum').addEventListener('focus', e => e.target.select());
+$('rNum').addEventListener('change', e => { const n = parseInt(e.target.value, 10); e.target.blur(); tocOpen(false); goPage(n || page); });
+$('rNum').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+rStage.addEventListener('scroll', () => { if (rTick) return; rTick = requestAnimationFrame(() => { rTick = 0; if (reader.hidden || !rPages.firstChild) return; const p = Math.max(1, Math.min(ed().pages, Math.floor((rStage.scrollTop + rStage.clientHeight * .4) / step()) + 1)); if (p !== page) showPage(p); }); }, { passive: true });
+addEventListener('resize', () => { if (!reader.hidden && rPages.firstChild) fitPages(zoom); });
+addEventListener('keydown', e => {
+  if (reader.hidden) return;
+  if (e.key === 'Escape'){ e.stopImmediatePropagation(); if (reader.classList.contains('toc')) tocOpen(false); else closeReader(); return; }
+  if (e.target === $('rNum') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const go = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (go){ e.stopImmediatePropagation(); e.preventDefault(); goPage(page + go); }
+  if (e.key === '+' || e.key === '=') fitPages(zoom + .25); if (e.key === '-') fitPages(zoom - .25);
+}, true);
 
 /* ================= guides: scan a handwritten page into its digital version ================= */
 const sheet = $('sheet'), beam = $('beam'), sState = $('scanState'), sPick = $('scanPick'), sNote = $('scanNote');
