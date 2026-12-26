@@ -209,45 +209,25 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @keyframes tagin{from{opacity:0;transform:translateY(8px) scale(.95)}}
 @media (max-width:700px){.path{--x:10px}.stop{grid-template-columns:1fr;padding-left:34px}.stop .d{text-align:left;padding:0 0 8px}.stop .b{padding-left:0}}
 
-/* certifications ring */
-.ring-sec{overflow:hidden}
-.cat{--w:clamp(230px,24vw,300px);--h:calc(var(--w) * 1.12)}
-.stage{position:relative;height:calc(var(--h) + 30px);perspective:1400px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.dragging .stage{cursor:grabbing}
-.ring{list-style:none;position:absolute;left:50%;top:10px;width:0;height:var(--h);transform-style:preserve-3d;transform:translateZ(calc(var(--r,900px) * -1)) rotateY(var(--a,0deg));will-change:transform}
-.slot{position:absolute;left:calc(var(--w) / -2);top:0;width:var(--w);height:var(--h);transform:rotateY(calc(var(--i) * var(--step))) translateZ(var(--r,900px));backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.slot.away{pointer-events:none}
-.card{position:relative;display:flex;flex-direction:column;width:100%;height:100%;border:1px solid var(--rule);border-radius:22px;background:#fff;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:box-shadow .3s,border-color .3s}
-.card::after{content:"";position:absolute;inset:0;background:#fff;opacity:calc(var(--dim,0) * .7);pointer-events:none}
-.card .art{position:relative;display:block;height:54%;border-bottom:1px solid var(--rule);overflow:hidden}
-.card .art.photo{background:var(--panel);display:grid;place-items:center;padding:10px}
-.card .art.photo img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 18px -10px rgba(11,27,51,.45);pointer-events:none}
-.card .art svg{display:block;width:100%;height:100%}
-.card .cb{flex:1;display:flex;flex-direction:column;padding:14px 16px 16px}
-.card .by{font-size:13px;color:var(--mute)}
-.card h3{font-size:clamp(17px,1.5vw,20px);font-weight:720;font-variation-settings:"wdth" 108;line-height:1.18;letter-spacing:-.01em;margin-top:4px}
-.card .dt{margin-top:auto;font-family:var(--mono);font-size:12.5px;color:var(--slate)}
-.slot.front .card{border-color:var(--signal);box-shadow:0 0 0 3px rgba(255,176,0,.35),0 30px 50px -28px rgba(11,27,51,.45)}
-
-.ring-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px;font-size:14px;color:var(--slate)}
-.ring-bar b{font-family:var(--mono);color:var(--ink);font-weight:500}
-.rbtn{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:#fff;cursor:pointer;transition:background-color .2s,transform .2s}
-.rbtn:hover{background:var(--signal)}
-.rbtn:active{transform:scale(.92)}
-.rbtn svg{width:16px;height:16px}
-.detail{max-width:860px;margin:36px auto 0;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px 24px;align-items:center;padding:8px 0}
-.dthumb{width:120px;height:88px;padding:6px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);cursor:zoom-in;display:grid;place-items:center;transition:transform .3s var(--ease),box-shadow .3s}
-.dthumb:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(11,27,51,.5)}
-.dthumb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
-.dthumb span{font-size:12px;color:var(--mute)}
-.detail .k{font-size:13px;color:var(--mute)}
-.detail h4{font-size:20px;font-weight:720;font-variation-settings:"wdth" 108;line-height:1.2;margin:2px 0 8px}
-.detail .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--slate);margin-bottom:12px}
-.detail .meta b{font-family:var(--mono);font-weight:500;color:var(--ink)}
-.swap{transition:opacity .25s,transform .25s}
-.swap.out{opacity:0;transform:translateY(6px)}
-@media (max-width:640px){.detail{grid-template-columns:88px 1fr}.dthumb{width:88px;height:66px}.detail .btn{grid-column:1/-1;justify-self:start}}
+/* certifications: list and preview */
+.certs{display:grid;grid-template-columns:minmax(0,470fr) minmax(0,586fr);gap:clamp(28px,4vw,44px);align-items:start}
+.clist{list-style:none}
+.clist>li{border-bottom:1px solid var(--rule)}
+.crow{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 14px 8px 12px;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .2s}
+.crow .lg.xs{width:30px;height:30px}
+.crow b{flex:1;font-size:16.5px;font-weight:600;line-height:1.25}
+.crow em{font-style:normal;font-size:14.5px;color:var(--slate);white-space:nowrap}
+.crow:hover{background:var(--panel)}
+.crow[aria-pressed="true"]{background:var(--signal)}
+.crow[aria-pressed="true"] em{color:var(--ink)}
+.cshot{display:grid;place-items:center;width:100%;aspect-ratio:900/637;padding:0;border:1px solid var(--rule);background:var(--panel);overflow:hidden;cursor:pointer;box-shadow:0 26px 50px -28px rgba(11,27,51,.5)}
+.cshot img{display:block;width:100%;height:100%;object-fit:contain}
+.cshot svg{display:block;width:100%;height:100%}
+.cinfo{display:flex;align-items:center;justify-content:space-between;gap:16px 20px;margin-top:22px}
+.cinfo .k{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--slate);margin-bottom:10px}
+.cinfo .btn{flex:none}
+@media (min-width:861px){.cinfo{align-items:flex-start;min-height:112px}.cinfo .btn{margin-top:30px}}
+@media (max-width:860px){.certs{grid-template-columns:minmax(0,1fr)}.crow{padding-left:8px;padding-right:8px}.crow b{font-size:16px}.crow em{font-size:13.5px}.clist .cpane{padding:16px 0 24px}.cinfo{flex-direction:column;align-items:flex-start;margin-top:18px}}
 
 
 /* guides */
@@ -511,7 +491,6 @@ html{scroll-behavior:smooth}
 .org-row{display:flex;align-items:center;gap:16px;margin-bottom:10px}
 .org-row .badge{margin:0}
 .tag.wl{display:inline-flex;align-items:center;gap:8px;padding-left:5px}
-.card .by,.detail .k{display:flex;align-items:center;gap:8px}
 .cp-kick{display:flex;align-items:center;gap:12px}
 /* where am I */
 .where{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:30;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 6px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
@@ -649,8 +628,6 @@ footer a{font-weight:600;color:var(--ink)}
 .duo a svg{width:24px;height:24px}
 .duo a:hover,.duo a:focus-visible{background:var(--ink);color:var(--signal)}
 /* cert photos: sized without % max-height so iPhone Safari paints them */
-.card .art.photo{display:block;padding:0}
-.card .art.photo img{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;max-height:none;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(11,27,51,.28))}
 
 .mk-sep{width:1px;height:18px;background:var(--rule);margin:0 14px;flex:none}
 .mk-role{font-weight:500;font-size:14px;font-variation-settings:"wdth" 100;text-transform:none;letter-spacing:0;color:var(--slate)}
@@ -806,24 +783,19 @@ footer a{font-weight:600;color:var(--ink)}
 </section>
 
 <!-- ============================ CERTIFICATIONS ============================ -->
-<section class="sec ring-sec" id="certifications">
+<section class="sec" id="certifications">
   <div class="wrap">
     <div class="sec-head">
       <h2>Certifications</h2>
       <p>Courses and exams I have completed.</p>
     </div>
-  </div>
-  <div class="cat rv" id="cat">
-    <div class="stage" id="stage"><ul class="ring" id="ring"></ul></div>
-    <div class="ring-bar">
-      <button class="rbtn" id="prev" aria-label="Previous certification"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button>
-      <span><b id="count">1</b> of <span id="countTotal">9</span></span>
-      <button class="rbtn" id="next" aria-label="Next certification"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+    <div class="certs rv" id="certs">
+      <ul class="clist" id="clist"></ul>
+      <div class="cpane" id="cpane" aria-live="polite">
+        <button class="cshot" id="cShot"></button>
+        <div class="cinfo"><div><div class="k" id="cBy"></div><div class="tags" id="cTags"></div></div><a class="btn sig sm" id="cOpen" href="#cert-cswa">View details</a></div>
+      </div>
     </div>
-    <div class="wrap"><div class="detail" aria-live="polite">
-      <button class="dthumb swap" id="dLogo" aria-label="View certificate"></button><div class="swap" id="dSwap"><div class="k" id="dBy"></div><h4 id="dName"></h4><div class="meta" id="dMeta"></div><div class="tags" id="dTags"></div></div>
-      <a class="btn sig sm" id="dOpen" href="#cert-rocket">View details</a>
-    </div></div>
   </div>
 </section>
 
@@ -1039,7 +1011,7 @@ addEventListener('load', pathMeasure);
 pathMeasure();
 document.querySelectorAll('[data-stagger]').forEach(g => [...g.children].forEach((t, k) => t.style.setProperty('--i', k)));
 
-/* ================= certifications ring ================= */
+/* ================= certifications ================= */
 const svgA = inner => `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${GRID}"/></pattern></defs><rect width="400" height="240" fill="#fff"/><rect width="400" height="240" fill="url(#gp)"/>${inner}</svg>`;
 const ARTS = {
   cad(){ const iso = (x,y,z) => [200 + (x - y) * .87, 128 + (x + y) * .5 - z]; const P = a => a.map(p => iso(...p).map(n => n.toFixed(1)).join(',')).join(' '); const c = iso(0,0,36);
@@ -1067,64 +1039,28 @@ const CERTS = [
   { name:'DELF B2', by:'Institut français du Liban', date:'Dec 2024', id:'', art:'delf', logo:'ifl', slug:'delf', skills:['French','Written communication','Reading comprehension'] }
 ];
 let uid = 0; const uniq = s => { const u = '_' + (++uid); return s.replace(/id="([\w-]+)"/g, 'id="$1' + u + '"').replace(/url\(#([\w-]+)\)/g, 'url(#$1' + u + ')'); };
-const ring = $('ring'), stage = $('stage'), cat = $('cat');
-const total = CERTS.length, copies = 3; $('countTotal').textContent = total;
-let html = '';
-for (let c = 0; c < copies; c++) CERTS.forEach(ct => { html += `<li class="slot"${c ? ' aria-hidden="true"' : ''}><button class="card"${c ? ' tabindex="-1"' : ''} aria-label="${ct.name}"><span class="art${CERTIMG[ct.slug] ? ' photo' : ''}">${CERTIMG[ct.slug] ? `<img src="${CERTIMG[ct.slug]}" alt="${ct.name} certificate" decoding="async" draggable="false">` : uniq(ARTS[ct.art]())}</span><span class="cb"><span class="by">${lgx(ct.logo)}${ct.by}</span><h3>${ct.name}</h3><span class="dt">Issued ${ct.date}</span></span></button></li>`; });
-ring.innerHTML = html;
-const slots = [...ring.children], N = slots.length, STEP = 360 / N;
-slots.forEach((s, i) => s.style.setProperty('--i', i)); ring.style.setProperty('--step', STEP + 'deg');
-let radius = 900;
-function measure(){ const w = slots[0].offsetWidth; if (!w) return; radius = (w + 34) / (2 * Math.sin(STEP / 2 * Math.PI / 180)); ring.style.setProperty('--r', radius.toFixed(1) + 'px'); }
-let angle = 0, target = null, vel = 0, spin = 0, holdUntil = 0, hover = false, dragging = false, front = -1, shown = -1;
-const wrapD = d => ((((d % 360) + 540) % 360) - 180);
-function paint(){
-  ring.style.setProperty('--a', angle.toFixed(3) + 'deg');
-  let best = 0, bo = 1e9;
-  for (let i = 0; i < N; i++){ const off = Math.abs(wrapD(i * STEP + angle)), s = slots[i];
-    s.style.setProperty('--dim', Math.min(1, off / 55).toFixed(3));
-    const op = Math.max(0, Math.min(1, (80 - off) / 50)); s.style.opacity = op.toFixed(3); s.classList.toggle('away', op < .05);
-    if (off < bo){ bo = off; best = i; } }
-  if (best !== front){ if (front >= 0) slots[front].classList.remove('front'); front = best; slots[front].classList.add('front'); showDetail(best % total); }
+const clist = $('clist'), cpane = $('cpane'), certs = $('certs');
+clist.innerHTML = CERTS.map(c => `<li><button class="crow" aria-pressed="false">${lgx(c.logo)}<b>${c.name}</b><em>${c.date}</em></button></li>`).join('');
+const crows = [...clist.querySelectorAll('.crow')], narrow = matchMedia('(max-width:860px)');
+let shown = CERTS.findIndex(c => c.slug === 'cswa');
+/* on phones the certificate opens under the row that was tapped */
+function placePane(){ (narrow.matches ? crows[shown].parentNode : certs).appendChild(cpane); }
+function showCert(k){
+  shown = k; const c = CERTS[k];
+  crows.forEach((r, i) => r.setAttribute('aria-pressed', String(i === k)));
+  $('cShot').innerHTML = CERTIMG[c.slug] ? `<img src="${CERTIMG[c.slug].replace('certs/', 'certs/full/')}" alt="">` : uniq(ARTS[c.art]());
+  $('cShot').setAttribute('aria-label', 'View details: ' + c.name);
+  $('cBy').innerHTML = lgx(c.logo) + c.by;
+  $('cTags').innerHTML = c.skills.map(s => `<span class="tag">${s}</span>`).join('');
+  $('cOpen').href = '#cert-' + c.slug; placePane();
 }
-function showDetail(k){
-  if (k === shown) return; shown = k; $('count').textContent = k + 1;
-  const sw2 = $('dSwap'), lg = $('dLogo'); sw2.classList.add('out'); lg.classList.add('out');
-  setTimeout(() => { const c = CERTS[k];
-    $('dBy').innerHTML = lgx(c.logo) + c.by; $('dName').textContent = c.name;
-    $('dMeta').innerHTML = `<span>Issued <b>${c.date}</b></span>` + (c.id ? `<span>Credential ID <b>${c.id}</b></span>` : '');
-    $('dTags').innerHTML = c.skills.map(s => `<span class="tag">${s}</span>`).join('');
-    lg.innerHTML = CERTIMG[c.slug] ? `<img src="${CERTIMG[c.slug]}" alt="">` : '<span>No image</span>'; lg.dataset.img = CERTIMG[c.slug] || ''; lg.dataset.name = c.name; $('dOpen').href = '#cert-' + c.slug;
-    sw2.classList.remove('out'); lg.classList.remove('out'); }, reduce ? 0 : 180);
-}
-function stepTo(dir){ holdUntil = performance.now() + 6000; vel = 0; spin = 0; const base = target !== null ? target : angle; target = Math.round(base / STEP) * STEP - dir * STEP; }
-$('next').addEventListener('click', () => stepTo(1)); $('prev').addEventListener('click', () => stepTo(-1));
-stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-stage.addEventListener('pointerleave', () => hover = false);
-let px = 0, pt = 0, moved = 0, pid = null;
-stage.addEventListener('pointerdown', e => { if (e.button !== 0) return; pid = e.pointerId; px = e.clientX; pt = performance.now(); moved = 0; target = null; vel = 0; spin = 0; });
-addEventListener('pointermove', e => {
-  if (pid !== e.pointerId) return; const dx = e.clientX - px; moved += Math.abs(dx);
-  if (!dragging && moved > 6){ dragging = true; cat.classList.add('dragging'); try { stage.setPointerCapture(pid); } catch (_) {} }
-  if (!dragging) return; const now = performance.now(), d = dx * (180 / Math.PI / radius) * 1.1; angle += d; vel = vel * .6 + d / Math.max(1, now - pt) * .4; px = e.clientX; pt = now;
-});
-function release(e){ if (pid !== e.pointerId) return; pid = null; if (dragging){ dragging = false; cat.classList.remove('dragging'); holdUntil = performance.now() + 4000; if (performance.now() - pt > 90) vel = 0; vel = Math.max(-.6, Math.min(.6, vel)); } }
-addEventListener('pointerup', release); addEventListener('pointercancel', release);
-stage.addEventListener('click', e => {
-  if (moved > 6){ e.preventDefault(); e.stopPropagation(); return; }
-  const sl = e.target.closest('.slot'); if (!sl) return;
-  location.hash = 'cert-' + CERTS[slots.indexOf(sl) % total].slug;
-}, true);
-addEventListener('keydown', e => { const r = cat.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; if (e.key === 'ArrowRight') stepTo(1); if (e.key === 'ArrowLeft') stepTo(-1); });
-let ringVisible = false; new IntersectionObserver(es => es.forEach(e => ringVisible = e.isIntersecting)).observe(cat);
-function ringTick(dt, now){
-  if (!dragging){
-    if (target !== null){ const d = target - angle; angle += d * Math.min(1, dt * 9); if (Math.abs(d) < .02){ angle = target; target = null; } }
-    else if (Math.abs(vel) > .0005){ angle += vel * dt * 1000; vel *= Math.pow(.94, dt * 60); }
-    else { vel = 0; const want = (!reduce && !hover && now > holdUntil) ? -.0045 : 0; spin += (want - spin) * Math.min(1, dt * 2.5); angle += spin * dt * 1000; }
-  }
-  paint();
-}
+crows.forEach((r, i) => r.addEventListener('click', () => {
+  const y = r.getBoundingClientRect().top; showCert(i);
+  if (narrow.matches) scrollBy({ top: r.getBoundingClientRect().top - y, behavior:'instant' });
+}));
+$('cShot').addEventListener('click', () => location.hash = 'cert-' + CERTS[shown].slug);
+narrow.addEventListener('change', placePane);
+showCert(shown);
 
 /* ================= contact wave ================= */
 const wave = $('wave'); let waveVisible = false;
@@ -1493,7 +1429,6 @@ if (reduce){ sAuto = false; sheet.classList.add('flat'); setP(.5); setState('', 
 const lb = $('lb');
 function openLB(src, cap){ if (!src) return; $('lbImg').src = src; $('lbImg').alt = cap + ' certificate'; $('lbCap').textContent = cap; lb.hidden = false; requestAnimationFrame(() => lb.classList.add('on')); $('lbX').focus(); }
 function closeLB(){ lb.classList.remove('on'); setTimeout(() => lb.hidden = true, 300); }
-$('dLogo').addEventListener('click', () => location.hash = 'cert-' + CERTS[shown].slug);
 $('lbX').addEventListener('click', closeLB);
 lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
 addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') closeLB(); });
@@ -1659,14 +1594,13 @@ let prev = performance.now();
 function loop(now){
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
   pathTick(dt || .016);
-  if (ringVisible) ringTick(dt, now);
   if (waveVisible && !reduce) waveTick(now / 1000);
   if (scanVisible) scanTick(dt);
   requestAnimationFrame(loop);
 }
-addEventListener('resize', () => { clearTimeout(loop.r); loop.r = setTimeout(() => { onResizeName(); measure(); onScroll(); }, 120); });
-measure(); paint(); onScroll(); requestAnimationFrame(loop);
-document.fonts && document.fonts.ready.then(() => { measure(); fitName(); });
+addEventListener('resize', () => { clearTimeout(loop.r); loop.r = setTimeout(() => { onResizeName(); onScroll(); }, 120); });
+onScroll(); requestAnimationFrame(loop);
+document.fonts && document.fonts.ready.then(() => { fitName(); });
 })();
 </script>
 </body>
