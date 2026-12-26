@@ -166,8 +166,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .path{position:relative;list-style:none;--x:clamp(140px,17vw,200px)}
 .path .rail,.path .fill{position:absolute;left:var(--x);top:0;width:3px;margin-left:-1.5px}
 .path .rail{bottom:0;background:var(--rule)}
-.path .fill{height:0;background:var(--ink)}
-.path .spark{position:absolute;left:var(--x);top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--signal);border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,176,0,.25),0 0 24px rgba(255,176,0,.9);opacity:0;transition:opacity .3s;z-index:2}
+.path .fill{height:100%;background:var(--ink);transform:scaleY(0);transform-origin:50% 0;will-change:transform}
+.path .spark{position:absolute;left:var(--x);top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--signal);border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,176,0,.25),0 0 24px rgba(255,176,0,.9);opacity:0;transition:opacity .3s;z-index:2;will-change:transform}
 .stop{position:relative;display:grid;grid-template-columns:var(--x) minmax(0,1fr);padding-bottom:clamp(48px,6vw,80px)}
 .stop:last-child{padding-bottom:0}
 .stop .d{padding-right:30px;text-align:right;font-size:14.5px;color:var(--mute);line-height:1.45;transition:color .4s}
@@ -556,7 +556,6 @@ html{scroll-behavior:smooth}
 .flags{display:inline-flex;gap:5px;margin-left:8px;vertical-align:-1px;white-space:nowrap}
 .flag{display:inline-block;width:19px;height:13px;border-radius:2.5px;overflow:hidden;box-shadow:0 0 0 1px rgba(11,27,51,.16);flex:none}
 .flag svg{display:block;width:100%;height:100%}
-.guide h2 .flags{gap:8px;margin-left:14px;vertical-align:.12em}.guide h2 .flag{width:30px;height:20px;border-radius:4px}
 .btn .flag{width:21px;height:14px}
 .lc-body p{margin:6px 0 0;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lcard.folder .lc-prev{background:linear-gradient(160deg,var(--signal-soft),var(--panel))}
@@ -630,9 +629,6 @@ footer a{font-weight:600;color:var(--ink)}
 .duo a+a{border-left:1px solid var(--rule)}
 .duo a svg{width:24px;height:24px}
 .duo a:hover,.duo a:focus-visible{background:var(--ink);color:var(--signal)}
-.cv-btn{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:650;font-size:15.5px;text-decoration:none;box-shadow:0 14px 30px -18px rgba(11,27,51,.8);transition:background-color .25s,color .25s,transform .25s var(--spring)}
-.cv-btn svg{width:20px;height:20px}
-.cv-btn:hover,.cv-btn:focus-visible{background:var(--signal);color:var(--ink);transform:translateY(-2px)}
 /* cert photos: sized without % max-height so iPhone Safari paints them */
 .card .art.photo{display:block;padding:0}
 .card .art.photo img{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;max-height:none;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(11,27,51,.28))}
@@ -654,8 +650,6 @@ footer a{font-weight:600;color:var(--ink)}
 
 
 @media (max-width:420px){.mark .mk-sep{display:none}.top .mark{flex-direction:column;align-items:center;line-height:1.25}.mk-role{font-size:12.5px}}
-.cv-btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.cv-btn.alt:hover,.cv-btn.alt:focus-visible{background:var(--signal)}
 /* ===== headings: one family, one case, three sizes ===== */
 .sec-head h2,.talk h2,.lib-head .lib-title,.cp-hero h1,.cp-sec h2,.stop h3{font-weight:700;font-variation-settings:"wdth" 100;letter-spacing:-.015em;line-height:1.15;text-transform:none;white-space:normal}
 .cp-hero h1{font-size:clamp(32px,4vw,48px)}
@@ -682,6 +676,28 @@ footer a{font-weight:600;color:var(--ink)}
 @media (max-width:820px){.guide{padding:16px 16px 20px;border-radius:20px}.g-btns{max-width:none}.g-cover{max-width:240px}.guide p{margin-top:8px;font-size:16px;line-height:1.55}}
 @media (max-width:700px){.r-title b{font-size:16px;font-variation-settings:"wdth" 100}}
 @media (max-width:370px){.g-btns{gap:8px}.g-btns .btn{padding:0 12px;gap:7px;font-size:14.5px}.g-btns .btn.line svg{display:none}}
+.lc-body p.lc-meta{display:flex;align-items:center}.lc-meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.lc-meta i{font-style:normal}.lc-meta .flags{flex:none}
+@media (max-width:600px){.lc-meta i{display:none}}
+.lib-tools{display:flex;gap:10px}.lib-tools .lib-search{flex:1;min-width:0}
+.lib-fbtn{flex:none;display:inline-flex;align-items:center;gap:9px;height:56px;padding:0 22px;border:1.5px solid var(--rule);border-radius:999px;background:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:border-color .2s}
+.lib-fbtn:hover,.lib-fbtn[aria-expanded=true],.lib-fbtn.on{border-color:var(--ink)}
+.lib-fbtn svg{width:20px;height:20px}
+.lib-fbtn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--signal);font-size:13px}.lib-fbtn b[hidden]{display:none}
+.lib-filter{margin-top:16px;text-align:left}.lib-filter[hidden]{display:none}
+.lib-filter>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.lib-filter>div+div{margin-top:12px}
+.lib-filter>div>span{flex:none;width:84px;font-size:14.5px;color:var(--slate)}
+.lib-filter button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:14.5px;font-weight:550;cursor:pointer}
+.lib-filter button:hover{border-color:var(--ink)}
+.lib-filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (max-width:600px){.lib-tools{gap:8px}.lib-fbtn{position:relative;width:52px;height:52px;padding:0;justify-content:center}.lib-fbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lib-fbtn b{position:absolute;top:-5px;right:-3px}.lib-filter>div>span{width:100%}}
+.cv-duo{display:inline-flex;height:58px;border-radius:999px;background:var(--ink);color:#fff;overflow:hidden;box-shadow:0 14px 30px -18px rgba(11,27,51,.8)}
+.cv-duo a{display:flex;align-items:center;gap:7px;padding:0 24px;font-size:15.5px;font-weight:650;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.cv-duo a+a{border-left:1px solid rgba(255,255,255,.3)}
+.cv-duo a:hover,.cv-duo a:focus-visible{background:var(--signal);color:var(--ink)}.cv-duo a:focus-visible{outline-offset:-4px}
+.cv-duo svg{width:20px;height:20px;margin-right:3px}.cv-duo i{font-style:normal;font-weight:450}.cv-duo .lg-s{display:none}
+@media (max-width:600px){.cv-duo a{padding:0 16px;gap:5px}.cv-duo svg,.cv-duo .lg-l{display:none}.cv-duo .lg-s{display:inline}}
+.lib-filter>div>span{padding-top:9px;align-self:flex-start}@media (min-width:601px){.lib-filter>div{position:relative;padding-left:92px}.lib-filter>div>span{position:absolute;left:0;top:0}}
+@media (max-width:600px){.lib-filter>div>span{padding-top:0}}
 </style>
 </head>
 <body>
@@ -713,8 +729,10 @@ footer a{font-weight:600;color:var(--ink)}
             <a href="https://www.linkedin.com/in/adam-el-sakka" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
             <a href="mailto:adamsakka18@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
           </div>
-          <a class="cv-btn" href="Adam_El_Sakka_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Resume (English)</a>
-          <a class="cv-btn alt" hreflang="fr" href="Adam_El_Sakka_CV_FR.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>CV (français)</a>
+          <div class="cv-duo" role="group" aria-label="Resume">
+            <a href="Adam_El_Sakka_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume in English, PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Resume <i class="lg-l">English</i><i class="lg-s">EN</i></a>
+            <a href="Adam_El_Sakka_CV_FR.pdf" hreflang="fr" lang="fr" target="_blank" rel="noopener" aria-label="CV en français, PDF">CV <i class="lg-l">français</i><i class="lg-s">FR</i></a>
+          </div>
         </div>
       </div>
     </div>
@@ -899,7 +917,8 @@ footer a{font-weight:600;color:var(--ink)}
     <div class="lib-head">
       <h1 class="lib-title" id="libTitle" tabindex="-1">Guide library</h1>
       <p class="lib-sub">My notes, free to read</p>
-      <label class="lib-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libQ" type="search" placeholder="Search notes, folders and chapters" aria-label="Search notes, folders and chapters" autocomplete="off"></label>
+      <div class="lib-tools"><label class="lib-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libQ" type="search" placeholder="Search guides" aria-label="Search notes, folders and chapters" autocomplete="off"></label><button class="lib-fbtn" id="libF" type="button" aria-expanded="false" aria-controls="libFilter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filter</span><b id="libFn" hidden></b></button></div>
+      <div class="lib-filter" id="libFilter" hidden></div>
     </div>
     <div id="libView" aria-live="polite"></div>
     <p class="lib-more">More guides are coming.</p>
@@ -967,7 +986,7 @@ function onScroll(){
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
   topEl.classList.toggle('solid', scrollY > 10);
-  pathTick(); if (window.__whereTick) window.__whereTick();
+  if (window.__whereTick) window.__whereTick();
 }
 addEventListener('scroll', onScroll, { passive: true });
 
@@ -979,18 +998,25 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.rv,.split').forEach(el => io.observe(el));
 
 /* education + experience: scroll-drawn paths */
-const paths = [...document.querySelectorAll('.path')].map(el => ({ el, fill: el.querySelector('.fill'), spark: el.querySelector('.spark'), stops: [...el.querySelectorAll('.stop')] }));
-function pathTick(){
+/* sizes are measured once (and after a resize), then only transforms move, so scrolling never triggers a layout */
+const paths = [...document.querySelectorAll('.path')].map(el => ({ el, fill: el.querySelector('.fill'), spark: el.querySelector('.spark'), stops: [...el.querySelectorAll('.stop')].map(s => ({ el:s, at:0, on:false })), closed: el.classList.contains('closed'), top:0, h:1, y:-1 }));
+function pathMeasure(){ paths.forEach(P => { const r = P.el.getBoundingClientRect(); P.top = r.top + scrollY; P.h = r.height || 1; P.stops.forEach(s => s.at = s.el.offsetTop + 14); }); pathTick(0); }
+function pathTick(dt){
+  const line = scrollY + innerHeight * .62;
   paths.forEach(P => {
-    const r = P.el.getBoundingClientRect(), reach = innerHeight * .62 - r.top, y = Math.max(0, Math.min(r.height, reach));
-    P.fill.style.height = y + 'px'; P.spark.style.top = y + 'px';
-    const done = P.el.classList.contains('closed') && reach >= r.height;
-    P.spark.style.opacity = (reach > 0 && reach < r.height + 40 && !done) ? 1 : 0;
-    P.el.classList.toggle('done', done);
-    P.stops.forEach(s => s.classList.toggle('on', s.offsetTop + 14 <= y));
+    const reach = line - P.top, to = Math.max(0, Math.min(P.h, reach));
+    if (to === P.y && dt) return;
+    P.y = !dt || reduce || P.y < 0 || Math.abs(to - P.y) < .3 ? to : P.y + (to - P.y) * (1 - Math.exp(-dt * 14));
+    const y = P.y, done = P.closed && y >= P.h - 1;
+    P.fill.style.transform = `scaleY(${(y / P.h).toFixed(5)})`; P.spark.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`;
+    const show = y > 0 && !done && reach < P.h + 40; if (show !== P.show){ P.show = show; P.spark.style.opacity = show ? 1 : 0; }
+    if (done !== P.done){ P.done = done; P.el.classList.toggle('done', done); }
+    P.stops.forEach(s => { const on = s.at <= y; if (on !== s.on){ s.on = on; s.el.classList.toggle('on', on); } });
   });
 }
-pathTick();
+if (window.ResizeObserver) new ResizeObserver(() => pathMeasure()).observe(document.body);
+addEventListener('load', pathMeasure);
+pathMeasure();
 document.querySelectorAll('[data-stagger]').forEach(g => [...g.children].forEach((t, k) => t.style.setProperty('--i', k)));
 
 /* ================= certifications ring ================= */
@@ -1299,7 +1325,6 @@ const FLAG = {
 const LANG = { en:'English', fr:'French' };
 const flag = l => `<span class="flag" role="img" aria-label="${LANG[l]}" title="Available in ${LANG[l]}">${FLAG[l]}</span>`;
 const flags = g => `<span class="flags">${(g.ED.fr ? ['en', 'fr'] : ['en']).map(flag).join('')}</span>`;
-const withFlags = g => { const w = g.title.split(' '), l = w.pop(); return `${w.join(' ')} <span class="nb">${l}${flags(g)}</span>`; };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const fold = id => FOLDERS.find(f => f.id === id);
@@ -1307,7 +1332,7 @@ const gHref = id => `#library/${GUIDES[id].folder}/${GUIDES[id].slug}`;
 const chapRow = (id, c, label) => `<li><button data-read="${c.dig}" data-mode="dig" data-guide="${id}"><b>${c.n}</b><span>${label || c.title}</span><span>page ${c.dig}</span></button></li>`;
 function guideCard(id){
   const g = GUIDES[id];
-  return `<a class="lcard" href="${gHref(id)}"><div class="lc-prev"><img src="${g.ED.dig.src(1)}" alt="" loading="lazy"><span class="lc-pill">${IC.pdf}PDF</span><span class="lc-count" title="${g.ED.dig.pages} pages">${IC.hash}${g.ED.dig.pages}</span></div><div class="lc-body"><h3>${withFlags(g)}</h3><p>${fold(g.folder).name} · ${g.CH.length} chapters</p></div></a>`;
+  return `<a class="lcard" href="${gHref(id)}"><div class="lc-prev"><img src="${g.ED.dig.src(1)}" alt="" loading="lazy"><span class="lc-pill">${IC.pdf}PDF</span><span class="lc-count" title="${g.ED.dig.pages} pages">${IC.hash}${g.ED.dig.pages}</span></div><div class="lc-body"><h3>${g.title}</h3><p class="lc-meta"><span><i>${fold(g.folder).name} · </i>${plural(g.CH.length, 'chapter')}</span>${flags(g)}</p></div></a>`;
 }
 function folderCard(f){
   const n = f.guides.length, imgs = f.guides.slice(0, 3).map((id, k) => `<img src="${GUIDES[id].ED.dig.src(1, 1)}" alt="" style="--o:${(k - (Math.min(n, 3) - 1) / 2).toFixed(2)}">`).join('');
@@ -1318,18 +1343,20 @@ const grid = cards => `<div class="lgrid">${cards.join('')}</div>`;
 function guideView(id){
   const g = GUIDES[id], f = fold(g.folder);
   return `<article class="guide"><button class="g-cover" data-read="1" data-mode="dig" data-guide="${id}" aria-label="Read the ${g.title} guide"><img src="${g.ED.dig.src(1)}" alt="Cover of the ${g.title} guide"></button>
-    <div class="g-body"><div class="g-meta"><span class="badge">${f.name}</span></div><h2>${withFlags(g)}</h2><p>${g.desc}</p>
-    <div class="g-stats"><span><b>${g.CH.length}</b> chapters</span><span><b>${g.ED.dig.pages}</b> digital pages</span>${g.ED.hand ? `<span><b>${g.ED.hand.pages}</b> handwritten pages</span>` : ''}${g.ED.fr ? '<span><b>2</b> languages</span>' : ''}</div>
+    <div class="g-body"><div class="g-meta"><span class="badge">${f.name}</span></div><h2>${g.title}</h2><p>${g.desc}</p>
+    <div class="g-stats"><span class="nb"><b>${g.CH.length}</b> chapters${flags(g)}</span><span><b>${g.ED.dig.pages}</b> digital pages</span>${g.ED.hand ? `<span><b>${g.ED.hand.pages}</b> handwritten pages</span>` : ''}</div>
     <div class="g-btns"><button class="btn sig" data-read="1" data-mode="dig" data-guide="${id}">${flag('en')}Read in English</button><a class="btn line" href="${g.pdf}" download="${g.file}" aria-label="Download the English PDF">${IC.dl}PDF</a>${g.fr ? `<button class="btn sig" data-read="1" data-mode="fr" data-guide="${id}">${flag('fr')}Lire en français</button><a class="btn line" href="${g.fr.pdf}" download="${g.fr.file}" aria-label="Télécharger le PDF en français">${IC.dl}PDF</a>` : ''}</div>
     <ol class="chap">${g.CH.map(c => chapRow(id, c)).join('')}</ol></div></article>`;
 }
+const F = { s:'', l:'' };
+const passes = id => (!F.s || GUIDES[id].folder === F.s) && (!F.l || !!(F.l === 'fr' ? GUIDES[id].fr : GUIDES[id].ED.dig));
 function searchView(q){
   const words = q.toLowerCase().split(/\s+/).filter(Boolean), hit = t => words.every(w => t.toLowerCase().includes(w));
-  const ids = Object.keys(GUIDES);
-  const fs = FOLDERS.filter(f => hit(f.name + ' ' + f.guides.map(id => GUIDES[id].title).join(' ')));
+  const ids = Object.keys(GUIDES).filter(passes);
+  const fs = F.s || F.l ? [] : FOLDERS.filter(f => hit(f.name + ' ' + f.guides.map(id => GUIDES[id].title).join(' ')));
   const gs = ids.filter(id => { const g = GUIDES[id]; return hit([g.title, g.fr ? g.fr.title + ' French français' : '', g.desc, fold(g.folder).name, g.CH.map(c => c.title + ' ' + (c.tfr || '')).join(' ')].join(' ')); });
-  const cs = ids.flatMap(id => GUIDES[id].CH.filter(c => hit(c.title + ' ' + (c.tfr || '') + ' ' + GUIDES[id].title)).map(c => chapRow(id, c, `${GUIDES[id].title} · ${c.title}`)));
-  if (!fs.length && !gs.length && !cs.length) return `<p class="lib-empty">No notes match “${esc(q)}”.</p>`;
+  const cs = !q ? [] : ids.flatMap(id => GUIDES[id].CH.filter(c => hit(c.title + ' ' + (c.tfr || '') + ' ' + GUIDES[id].title)).map(c => chapRow(id, c, `${GUIDES[id].title} · ${c.title}`)));
+  if (!fs.length && !gs.length && !cs.length) return `<p class="lib-empty">${q ? `No notes match “${esc(q)}”` : 'No guides match this filter'}${q && (F.s || F.l) ? ' with this filter' : ''}.</p>`;
   return (fs.length ? sec('Folders', fs.length, grid(fs.map(folderCard))) : '') + (gs.length ? sec('Guides', gs.length, grid(gs.map(guideCard))) : '') + (cs.length ? sec('Chapters', cs.length, `<ol class="chap">${cs.join('')}</ol>`) : '');
 }
 const libView = $('libView'), libQ = $('libQ'), libCrumbs = $('libCrumbs');
@@ -1343,7 +1370,7 @@ function renderLib(fid, gslug){
   if (gid) crumbs.push(`<span aria-current="page">${GUIDES[gid].title}</span>`);
   libCrumbs.innerHTML = crumbs.join('<span aria-hidden="true">/</span>');
   let h;
-  if (q) h = searchView(q);
+  if (q || (!f && (F.s || F.l))) h = searchView(q);
   else if (gid) h = guideView(gid);
   else if (f) h = sec(f.name, plural(f.guides.length, 'guide'), grid(f.guides.map(guideCard)));
   else h = sec('Folders', FOLDERS.length, grid(FOLDERS.map(folderCard))) + sec('All guides', Object.keys(GUIDES).length, grid(Object.keys(GUIDES).map(guideCard)));
@@ -1351,6 +1378,21 @@ function renderLib(fid, gslug){
   document.querySelector('.lib-head').classList.toggle('compact', !!(f && !q));
   document.title = (gid ? GUIDES[gid].title + ', ' : f ? f.name + ', ' : '') + 'Guide library, Adam El Sakka';
 }
+/* filter: subject and language, next to the search bar */
+const libF = $('libF'), libFilter = $('libFilter'), libFn = $('libFn');
+function drawFilter(){
+  const n = +!!F.s + +!!F.l, row = (k, name, opts) => `<div role="group" aria-label="${name}"><span>${name}</span>${opts.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}">${t}</button>`).join('')}</div>`;
+  libFilter.innerHTML = row('s', 'Subject', [['', 'All'], ...FOLDERS.map(f => [f.id, f.name])]) + row('l', 'Language', [['', 'All'], ['en', flag('en') + 'English'], ['fr', flag('fr') + 'Français']]);
+  libFn.hidden = !n; libFn.textContent = n; libF.classList.toggle('on', !!n);
+}
+drawFilter();
+libF.addEventListener('click', () => { libFilter.hidden = !libFilter.hidden; libF.setAttribute('aria-expanded', String(!libFilter.hidden)); });
+libFilter.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const { k, v } = b.dataset; F[k] = v; drawFilter();
+  libFilter.querySelector(`[data-k="${k}"][data-v="${v}"]`).focus({ preventScroll:true });
+  if (libPath[0] && !libQ.value.trim()) location.hash = '#library'; else libQ.dispatchEvent(new Event('input'));
+});
 libQ.addEventListener('input', () => renderLib(...libPath.map((v, k) => k === 0 ? v : v && GUIDES[v].slug)));
 libQ.addEventListener('keydown', e => { if (e.key === 'Escape' && libQ.value){ e.stopPropagation(); libQ.value = ''; libQ.dispatchEvent(new Event('input')); } });
 libView.addEventListener('click', e => { if (e.target.closest('a.lcard') && libQ.value){ libQ.value = ''; } });
@@ -1572,6 +1614,7 @@ route();
 let prev = performance.now();
 function loop(now){
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+  pathTick(dt || .016);
   if (ringVisible) ringTick(dt, now);
   if (waveVisible && !reduce) waveTick(now / 1000);
   if (scanVisible) scanTick(dt);
