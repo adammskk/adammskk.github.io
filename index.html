@@ -831,7 +831,7 @@ footer a{font-weight:600;color:var(--ink)}
         <div class="scan-stage">
           <div class="sheet" id="sheet" role="slider" tabindex="0" aria-label="Compare the handwritten page with the digital page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <img id="sHand" src="calculus/p01.jpg" alt="My handwritten calculus page">
-            <div class="s-dig"><img id="sDig" src="calculus/digital/d02.jpg" alt="The same page, digitized"></div>
+            <div class="s-dig"><img id="sDig" src="calculus/digital/d03.jpg" alt="The same page, digitized"></div>
             <span class="s-band" aria-hidden="true"></span>
             <span class="beam" id="beam" aria-hidden="true" data-pct="0%"></span>
             <span class="crn tl"></span><span class="crn tr"></span><span class="crn bl"></span><span class="crn br"></span>
@@ -1087,9 +1087,9 @@ $('copy').addEventListener('click', async () => { let ok = false; try { await na
 const pad2 = n => String(n).padStart(2, '0');
 const ED = {
   hand: { pages:34, title:'Calculus, handwritten', src:(p, t) => `calculus/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-  dig:  { pages:26, title:'Calculus, digital edition', src:(p, t) => `calculus/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+  dig:  { pages:27, title:'Calculus, digital edition', src:(p, t) => `calculus/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
 };
-const CHAPTERS = [ { n:1, title:'Differentiation', hand:1, dig:2 }, { n:2, title:'Hyperbolic functions', hand:10, dig:9 }, { n:3, title:'Partial derivatives', hand:14, dig:12 }, { n:4, title:'Taylor and Maclaurin expansions', hand:18, dig:15 }, { n:5, title:'Integrals', hand:20, dig:17 }, { n:6, title:'Double integrals', hand:30, dig:23 } ];
+const CHAPTERS = [ { n:1, title:'Differentiation', hand:1, dig:3 }, { n:2, title:'Hyperbolic functions', hand:10, dig:10 }, { n:3, title:'Partial derivatives', hand:14, dig:13 }, { n:4, title:'Taylor and Maclaurin expansions', hand:18, dig:16 }, { n:5, title:'Integrals', hand:20, dig:18 }, { n:6, title:'Double integrals', hand:30, dig:24 } ];
 const GUIDES = {
   calc: { name:'Calculus', title:'Calculus', slug:'calculus', folder:'mathematics', ED, CH:CHAPTERS, intro:'Title page',
     pdf:'calculus/calculus-guide.pdf', file:'Calculus - Adam El Sakka.pdf',
@@ -1100,9 +1100,9 @@ const GUIDES = {
     desc:'From first order ODEs to the heat equation, through higher order equations, the Laplace transform and Fourier series. Written by hand, then typeset into a revision guide with short explanations and worked examples added.',
     ED: {
       hand: { pages:27, title:'Differential equations, handwritten', src:(p, t) => `differential-equations/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:21, title:'Differential equations, digital edition', src:(p, t) => `differential-equations/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:23, title:'Differential equations, digital edition', src:(p, t) => `differential-equations/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'First order ordinary differential equations', hand:1, dig:2 }, { n:2, title:'Higher order ordinary differential equations', hand:8, dig:7 }, { n:3, title:'Laplace transform', hand:14, dig:13 }, { n:4, title:'Fourier series', hand:20, dig:17 }, { n:5, title:'Partial differential equations', hand:24, dig:20 } ]
+    CH: [ { n:1, title:'First order ordinary differential equations', hand:1, dig:4 }, { n:2, title:'Higher order ordinary differential equations', hand:8, dig:9 }, { n:3, title:'Laplace transform', hand:14, dig:15 }, { n:4, title:'Fourier series', hand:20, dig:19 }, { n:5, title:'Partial differential equations', hand:24, dig:22 } ]
   },
   la: {
     name:'Linear algebra', title:'Linear Algebra', slug:'linear-algebra', folder:'mathematics', intro:'Title page',
@@ -1110,9 +1110,9 @@ const GUIDES = {
     desc:'Partial fractions, the binomial theorem, complex numbers, roots of polynomials, determinants, matrices and eigenvalues, series and conic sections. Written by hand, completed from the lecture slides where chapters were missing, then typeset into a revision guide with short explanations and worked examples added.',
     ED: {
       hand: { pages:43, title:'Linear algebra, handwritten', src:(p, t) => `linear-algebra/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:38, title:'Linear algebra, digital edition', src:(p, t) => `linear-algebra/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:40, title:'Linear algebra, digital edition', src:(p, t) => `linear-algebra/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Partial fractions', hand:1, dig:2 }, { n:2, title:'Binomial theorem', hand:8, dig:7 }, { n:3, title:'Complex analysis', hand:8, dig:12 }, { n:4, title:'Roots of higher order polynomials', hand:13, dig:17 }, { n:5, title:'Determinants', hand:18, dig:21 }, { n:6, title:'Matrices', hand:22, dig:24 }, { n:7, title:'Series', hand:31, dig:30 }, { n:8, title:'Conic sections', hand:38, dig:35 } ]
+    CH: [ { n:1, title:'Partial fractions', hand:1, dig:4 }, { n:2, title:'Binomial theorem', hand:8, dig:9 }, { n:3, title:'Complex analysis', hand:8, dig:14 }, { n:4, title:'Roots of higher order polynomials', hand:13, dig:19 }, { n:5, title:'Determinants', hand:18, dig:23 }, { n:6, title:'Matrices', hand:22, dig:26 }, { n:7, title:'Series', hand:31, dig:32 }, { n:8, title:'Conic sections', hand:38, dig:37 } ]
   },
   ps: {
     name:'Probability and statistics', title:'Probability & Statistics', slug:'probability-statistics', folder:'mathematics', intro:'Title page',
@@ -1120,9 +1120,9 @@ const GUIDES = {
     desc:'Probability rules, counting, random variables and joint distributions, expectation and variance, discrete and continuous distributions, sampling and the central limit theorem, confidence intervals and hypothesis testing. Written by hand, completed from the lectures where chapters were missing, then typeset into a revision guide with short explanations and worked examples added.',
     ED: {
       hand: { pages:42, title:'Probability and statistics, handwritten', src:(p, t) => `probability-statistics/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:32, title:'Probability and statistics, digital edition', src:(p, t) => `probability-statistics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:34, title:'Probability and statistics, digital edition', src:(p, t) => `probability-statistics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Probability', hand:1, dig:2 }, { n:2, title:'Mathematical expectation', hand:16, dig:11 }, { n:3, title:'Distributions', hand:22, dig:15 }, { n:4, title:'Sampling', hand:33, dig:21 }, { n:5, title:'Estimation and confidence intervals', hand:40, dig:25 }, { n:6, title:'Hypothesis testing', hand:42, dig:29 } ]
+    CH: [ { n:1, title:'Probability', hand:1, dig:4 }, { n:2, title:'Mathematical expectation', hand:16, dig:13 }, { n:3, title:'Distributions', hand:22, dig:17 }, { n:4, title:'Sampling', hand:33, dig:23 }, { n:5, title:'Estimation and confidence intervals', hand:40, dig:27 }, { n:6, title:'Hypothesis testing', hand:42, dig:31 } ]
   },
   em: {
     name:'Electricity and magnetism', title:'Electricity & Magnetism', slug:'electricity-magnetism', folder:'physics', intro:'Title page',
@@ -1130,9 +1130,9 @@ const GUIDES = {
     desc:'Electric charges and fields, Gauss\u2019s law, electric potential, capacitors, current and resistance, magnetic fields and their sources, Faraday\u2019s law and inductance. Written by hand, completed from the lectures where chapters were missing, then typeset into a revision guide with explanations, worked examples and diagrams added.',
     ED: {
       hand: { pages:39, title:'Electricity and magnetism, handwritten', src:(p, t) => `electricity-magnetism/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:42, title:'Electricity and magnetism, digital edition', src:(p, t) => `electricity-magnetism/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:44, title:'Electricity and magnetism, digital edition', src:(p, t) => `electricity-magnetism/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Electric charges and electric fields', hand:1, dig:2 }, { n:2, title:'Gauss\u2019s law', hand:7, dig:10 }, { n:3, title:'Electric potential', hand:8, dig:15 }, { n:4, title:'Capacitance and dielectrics', hand:15, dig:21 }, { n:5, title:'Current and resistance', hand:20, dig:25 }, { n:6, title:'Magnetic field', hand:25, dig:29 }, { n:7, title:'Sources of the magnetic field', hand:31, dig:34 }, { n:8, title:'Faraday\u2019s law', hand:36, dig:37 }, { n:9, title:'Self-induction and inductance', hand:39, dig:41 } ]
+    CH: [ { n:1, title:'Electric charges and electric fields', hand:1, dig:4 }, { n:2, title:'Gauss\u2019s law', hand:7, dig:12 }, { n:3, title:'Electric potential', hand:8, dig:17 }, { n:4, title:'Capacitance and dielectrics', hand:15, dig:23 }, { n:5, title:'Current and resistance', hand:20, dig:27 }, { n:6, title:'Magnetic field', hand:25, dig:31 }, { n:7, title:'Sources of the magnetic field', hand:31, dig:36 }, { n:8, title:'Faraday\u2019s law', hand:36, dig:39 }, { n:9, title:'Self-induction and inductance', hand:39, dig:43 } ]
   },
   ch: {
     name:'Principles of chemistry', title:'Principles of Chemistry', slug:'principles-of-chemistry', folder:'chemistry', intro:'Title page',
@@ -1140,9 +1140,9 @@ const GUIDES = {
     desc:'Chemical foundations, atoms and ions, stoichiometry, reactions in solution, gases, thermochemistry, atomic structure, bonding and VSEPR, liquids and solids, kinetics, equilibrium, and entropy and free energy. Written by hand, completed from the lectures where chapters were missing, then typeset into a revision guide with explanations, worked examples and diagrams added.',
     ED: {
       hand: { pages:62, title:'Principles of chemistry, handwritten', src:(p, t) => `principles-of-chemistry/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:68, title:'Principles of chemistry, digital edition', src:(p, t) => `principles-of-chemistry/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:71, title:'Principles of chemistry, digital edition', src:(p, t) => `principles-of-chemistry/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Chemical foundations', hand:1, dig:2 }, { n:2, title:'Atoms, molecules and ions', hand:1, dig:10 }, { n:3, title:'Stoichiometry', hand:6, dig:14 }, { n:4, title:'Types of chemical reactions and solution stoichiometry', hand:11, dig:17 }, { n:5, title:'Gases', hand:11, dig:25 }, { n:6, title:'Thermochemistry', hand:20, dig:31 }, { n:7, title:'Atomic structure and periodicity', hand:36, dig:36 }, { n:8, title:'Bonding: general concepts', hand:53, dig:43 }, { n:10, title:'Liquids and solids', hand:29, dig:50 }, { n:12, title:'Chemical kinetics', hand:29, dig:56 }, { n:13, title:'Chemical equilibrium', hand:29, dig:60 }, { n:17, title:'Spontaneity, entropy and free energy', hand:29, dig:65 } ]
+    CH: [ { n:1, title:'Chemical foundations', hand:1, dig:5 }, { n:2, title:'Atoms, molecules and ions', hand:1, dig:13 }, { n:3, title:'Stoichiometry', hand:6, dig:17 }, { n:4, title:'Types of chemical reactions and solution stoichiometry', hand:11, dig:20 }, { n:5, title:'Gases', hand:11, dig:28 }, { n:6, title:'Thermochemistry', hand:20, dig:34 }, { n:7, title:'Atomic structure and periodicity', hand:36, dig:39 }, { n:8, title:'Bonding: general concepts', hand:53, dig:46 }, { n:10, title:'Liquids and solids', hand:29, dig:53 }, { n:12, title:'Chemical kinetics', hand:29, dig:59 }, { n:13, title:'Chemical equilibrium', hand:29, dig:63 }, { n:17, title:'Spontaneity, entropy and free energy', hand:29, dig:68 } ]
   },
   cp: {
     name:'Classical physics', title:'Classical Physics', slug:'classical-physics', folder:'physics', intro:'Title page',
@@ -1150,9 +1150,9 @@ const GUIDES = {
     desc:'Units and vectors, motion in a straight line, Newton’s laws, work and energy, rotational motion, fluids, temperature and heat, and stress and strain of solid materials. Written by hand, then typeset into a revision guide with explanations, worked examples from the lectures and diagrams added.',
     ED: {
       hand: { pages:45, title:'Classical physics, handwritten', src:(p, t) => `classical-physics/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:31, title:'Classical physics, digital edition', src:(p, t) => `classical-physics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:34, title:'Classical physics, digital edition', src:(p, t) => `classical-physics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Units and vectors', hand:1, dig:2 }, { n:2, title:'Motion in a straight line', hand:9, dig:7 }, { n:4, title:'Newton’s laws of motion', hand:13, dig:10 }, { n:5, title:'Work and energy', hand:19, dig:14 }, { n:7, title:'Rotational motion', hand:24, dig:17 }, { n:11, title:'Fluids', hand:29, dig:21 }, { n:12, title:'Temperature and heat', hand:36, dig:25 }, { n:13, title:'Stress and strain of solid materials', hand:41, dig:28 } ]
+    CH: [ { n:1, title:'Units and vectors', hand:1, dig:5 }, { n:2, title:'Motion in a straight line', hand:9, dig:10 }, { n:4, title:'Newton’s laws of motion', hand:13, dig:13 }, { n:5, title:'Work and energy', hand:19, dig:17 }, { n:7, title:'Rotational motion', hand:24, dig:20 }, { n:11, title:'Fluids', hand:29, dig:24 }, { n:12, title:'Temperature and heat', hand:36, dig:28 }, { n:13, title:'Stress and strain of solid materials', hand:41, dig:31 } ]
   },
   dy: {
     name:'Dynamics', title:'Dynamics', slug:'dynamics', folder:'physics', intro:'Title page',
@@ -1160,9 +1160,9 @@ const GUIDES = {
     desc:'Kinematics of a particle, kinetics with force and acceleration, the work of a force and energy methods, impulse and momentum with impact, and kinematics of a rigid body. Written by hand, then typeset into a revision guide with explanations, worked examples and diagrams added.',
     ED: {
       hand: { pages:40, title:'Dynamics, handwritten', src:(p, t) => `dynamics/${t ? 't' : 'p'}${pad2(p)}.jpg` },
-      dig:  { pages:25, title:'Dynamics, digital edition', src:(p, t) => `dynamics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig:  { pages:27, title:'Dynamics, digital edition', src:(p, t) => `dynamics/digital/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Kinematics of a particle', hand:1, dig:2 }, { n:2, title:'Kinetics of a particle: force and acceleration', hand:21, dig:12 }, { n:3, title:'The work of a force', hand:27, dig:16 }, { n:4, title:'Impulse and momentum', hand:32, dig:20 }, { n:5, title:'Kinematics of a rigid body', hand:37, dig:23 } ]
+    CH: [ { n:1, title:'Kinematics of a particle', hand:1, dig:4 }, { n:2, title:'Kinetics of a particle: force and acceleration', hand:21, dig:14 }, { n:3, title:'The work of a force', hand:27, dig:18 }, { n:4, title:'Impulse and momentum', hand:32, dig:22 }, { n:5, title:'Kinematics of a rigid body', hand:37, dig:25 } ]
   },
   /*G:vs*/vs: {
     name:'Vector spaces, matrices and data fitting', title:'Vector Spaces, Matrices & Data Fitting', slug:'vector-spaces', folder:'mathematics', intro:'Title page',
@@ -1170,10 +1170,10 @@ const GUIDES = {
     fr:{ title:'Espaces vectoriels, matrices et ajustement de données', pdf:'vector-spaces/vector-spaces-guide-fr.pdf', file:'Espaces vectoriels, matrices et ajustement de donnees - Adam El Sakka.pdf' },
     desc:'Vector spaces, bases and rank, inner products and projection, matrices, linear transformations and linear systems, then least squares, regression and polynomial interpolation. Made from my second-year notes, with worked examples and diagrams, in English and French.',
     ED: {
-      dig: { pages:28, title:'Vector spaces, matrices and data fitting, English edition', src:(p, t) => `vector-spaces/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
-      fr:  { pages:30, title:'Espaces vectoriels, matrices et ajustement de données, édition française', src:(p, t) => `vector-spaces/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig: { pages:30, title:'Vector spaces, matrices and data fitting, English edition', src:(p, t) => `vector-spaces/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:32, title:'Espaces vectoriels, matrices et ajustement de données, édition française', src:(p, t) => `vector-spaces/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Introduction to Vector Spaces', tfr:'Introduction aux espaces vectoriels', dig:2, fr:2 }, { n:2, title:'Basis, Dimension and Rank', tfr:'Base, dimension et rang', dig:6, fr:6 }, { n:3, title:'Inner Product and Projection', tfr:'Produit scalaire et projection', dig:9, fr:9 }, { n:4, title:'Matrix Algebra', tfr:'Calcul matriciel', dig:11, fr:12 }, { n:5, title:'Matrices and Linear Transformations', tfr:'Matrices et applications linéaires', dig:13, fr:15 }, { n:6, title:'Systems of Linear Equations', tfr:'Systèmes linéaires', dig:15, fr:17 }, { n:7, title:'Introduction to Least Squares', tfr:'Introduction aux moindres carrés', dig:18, fr:20 }, { n:8, title:'Linear Regression', tfr:'Régression linéaire', dig:20, fr:22 }, { n:9, title:'General Least Squares', tfr:'Moindres carrés généralisés', dig:22, fr:24 }, { n:10, title:'Polynomial Interpolation', tfr:'Interpolation polynomiale', dig:24, fr:26 }, { n:11, title:'Lagrange Interpolation', tfr:'Interpolation de Lagrange', dig:26, fr:28 } ]
+    CH: [ { n:1, title:'Introduction to Vector Spaces', tfr:'Introduction aux espaces vectoriels', dig:4, fr:4 }, { n:2, title:'Basis, Dimension and Rank', tfr:'Base, dimension et rang', dig:8, fr:8 }, { n:3, title:'Inner Product and Projection', tfr:'Produit scalaire et projection', dig:11, fr:11 }, { n:4, title:'Matrix Algebra', tfr:'Calcul matriciel', dig:13, fr:14 }, { n:5, title:'Matrices and Linear Transformations', tfr:'Matrices et applications linéaires', dig:15, fr:17 }, { n:6, title:'Systems of Linear Equations', tfr:'Systèmes linéaires', dig:17, fr:19 }, { n:7, title:'Introduction to Least Squares', tfr:'Introduction aux moindres carrés', dig:20, fr:22 }, { n:8, title:'Linear Regression', tfr:'Régression linéaire', dig:22, fr:24 }, { n:9, title:'General Least Squares', tfr:'Moindres carrés généralisés', dig:24, fr:26 }, { n:10, title:'Polynomial Interpolation', tfr:'Interpolation polynomiale', dig:26, fr:28 }, { n:11, title:'Lagrange Interpolation', tfr:'Interpolation de Lagrange', dig:28, fr:30 } ]
   },/*E:vs*/
   /*G:ow*/ow: {
     name:'Oscillations, waves, electrostatics and thermodynamics', title:'Oscillations, Waves, Electrostatics & Thermodynamics', slug:'oscillations-waves', folder:'physics', intro:'Title page',
@@ -1181,10 +1181,10 @@ const GUIDES = {
     fr:{ title:'Oscillations, ondes, électrostatique et thermodynamique', pdf:'oscillations-waves/oscillations-waves-guide-fr.pdf', file:'Oscillations, ondes, electrostatique et thermodynamique - Adam El Sakka.pdf' },
     desc:'Free, damped and forced oscillations and resonance, traveling, standing and sound waves, electric fields, Gauss’s law and potential, and the laws of thermodynamics with heat engines. Made from my second-year notes, with worked examples and diagrams, in English and French.',
     ED: {
-      dig: { pages:20, title:'Oscillations, waves, electrostatics and thermodynamics, English edition', src:(p, t) => `oscillations-waves/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
-      fr:  { pages:20, title:'Oscillations, ondes, électrostatique et thermodynamique, édition française', src:(p, t) => `oscillations-waves/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig: { pages:21, title:'Oscillations, waves, electrostatics and thermodynamics, English edition', src:(p, t) => `oscillations-waves/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:21, title:'Oscillations, ondes, électrostatique et thermodynamique, édition française', src:(p, t) => `oscillations-waves/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Mechanical Oscillations', tfr:'Oscillations mécaniques', dig:2, fr:2 }, { n:2, title:'Waves', tfr:'Ondes', dig:7, fr:7 }, { n:3, title:'Electrostatics', tfr:'Électrostatique', dig:12, fr:12 }, { n:4, title:'Thermodynamics', tfr:'Thermodynamique', dig:17, fr:17 } ]
+    CH: [ { n:1, title:'Mechanical Oscillations', tfr:'Oscillations mécaniques', dig:3, fr:3 }, { n:2, title:'Waves', tfr:'Ondes', dig:8, fr:8 }, { n:3, title:'Electrostatics', tfr:'Électrostatique', dig:13, fr:13 }, { n:4, title:'Thermodynamics', tfr:'Thermodynamique', dig:18, fr:18 } ]
   },/*E:ow*/
   /*G:dl*/dl: {
     name:'Digital logic', title:'Digital Logic', slug:'digital-logic', folder:'electrical', intro:'Title page',
@@ -1192,10 +1192,10 @@ const GUIDES = {
     fr:{ title:'Logique numérique', pdf:'digital-logic/digital-logic-guide-fr.pdf', file:'Logique numerique - Adam El Sakka.pdf' },
     desc:'Boolean algebra, logic gates and circuits, chip compatibility, Karnaugh maps and number systems, then flip-flops, registers and counters. Made from my second-year notes, with timing diagrams and worked examples, in English and French.',
     ED: {
-      dig: { pages:22, title:'Digital logic, English edition', src:(p, t) => `digital-logic/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
-      fr:  { pages:22, title:'Logique numérique, édition française', src:(p, t) => `digital-logic/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig: { pages:24, title:'Digital logic, English edition', src:(p, t) => `digital-logic/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:24, title:'Logique numérique, édition française', src:(p, t) => `digital-logic/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Boolean Algebra', tfr:'Algèbre de Boole', dig:2, fr:2 }, { n:2, title:'Building Logic Functions', tfr:'Réalisation de fonctions logiques', dig:4, fr:4 }, { n:3, title:'Connecting Logic Gates', tfr:'Assemblage des portes logiques', dig:7, fr:7 }, { n:4, title:'Karnaugh Maps', tfr:'Tableaux de Karnaugh', dig:9, fr:9 }, { n:5, title:'Number Systems', tfr:'Systèmes de numération', dig:12, fr:12 }, { n:6, title:'Latches and Flip-Flops', tfr:'Les bascules', dig:15, fr:15 }, { n:7, title:'Registers and Counters', tfr:'Registres et compteurs', dig:18, fr:18 }, { n:8, title:'Integrated Counters', tfr:'Les compteurs intégrés', dig:21, fr:21 } ]
+    CH: [ { n:1, title:'Boolean Algebra', tfr:'Algèbre de Boole', dig:4, fr:4 }, { n:2, title:'Building Logic Functions', tfr:'Réalisation de fonctions logiques', dig:6, fr:6 }, { n:3, title:'Connecting Logic Gates', tfr:'Assemblage des portes logiques', dig:9, fr:9 }, { n:4, title:'Karnaugh Maps', tfr:'Tableaux de Karnaugh', dig:11, fr:11 }, { n:5, title:'Number Systems', tfr:'Systèmes de numération', dig:14, fr:14 }, { n:6, title:'Latches and Flip-Flops', tfr:'Les bascules', dig:17, fr:17 }, { n:7, title:'Registers and Counters', tfr:'Registres et compteurs', dig:20, fr:20 }, { n:8, title:'Integrated Counters', tfr:'Les compteurs intégrés', dig:23, fr:23 } ]
   },/*E:dl*/
   /*G:pe*/pe: {
     name:'Power electronics', title:'Power Electronics', slug:'power-electronics', folder:'electrical', intro:'Title page',
@@ -1203,10 +1203,10 @@ const GUIDES = {
     fr:{ title:'Électronique de puissance', pdf:'power-electronics/power-electronics-guide-fr.pdf', file:'Electronique de puissance - Adam El Sakka.pdf' },
     desc:'Buck, boost, buck-boost and full-bridge converters, losses and cooling, Fourier series, single-phase and three-phase inverters with PWM, and lithium batteries. Made from my second-year notes, with circuits and waveforms, in English and French.',
     ED: {
-      dig: { pages:19, title:'Power electronics, English edition', src:(p, t) => `power-electronics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
-      fr:  { pages:19, title:'Électronique de puissance, édition française', src:(p, t) => `power-electronics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig: { pages:20, title:'Power electronics, English edition', src:(p, t) => `power-electronics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:20, title:'Électronique de puissance, édition française', src:(p, t) => `power-electronics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Power Electronics Basics', tfr:'Bases de l’électronique de puissance', dig:2, fr:2 }, { n:2, title:'Buck Converter', tfr:'Hacheur série', dig:4, fr:4 }, { n:3, title:'Boost, Buck-Boost and Full Bridge', tfr:'Hacheur parallèle, à stockage inductif et en pont', dig:7, fr:7 }, { n:4, title:'Losses, Efficiency and Cooling', tfr:'Pertes, rendement et refroidissement', dig:10, fr:10 }, { n:5, title:'Fourier Series and Power', tfr:'Séries de Fourier et puissance', dig:12, fr:12 }, { n:6, title:'Inverters', tfr:'Les onduleurs', dig:14, fr:14 }, { n:7, title:'Lithium Batteries', tfr:'Batteries au lithium', dig:17, fr:17 } ]
+    CH: [ { n:1, title:'Power Electronics Basics', tfr:'Bases de l’électronique de puissance', dig:3, fr:3 }, { n:2, title:'Buck Converter', tfr:'Hacheur série', dig:5, fr:5 }, { n:3, title:'Boost, Buck-Boost and Full Bridge', tfr:'Hacheur parallèle, à stockage inductif et en pont', dig:8, fr:8 }, { n:4, title:'Losses, Efficiency and Cooling', tfr:'Pertes, rendement et refroidissement', dig:11, fr:11 }, { n:5, title:'Fourier Series and Power', tfr:'Séries de Fourier et puissance', dig:13, fr:13 }, { n:6, title:'Inverters', tfr:'Les onduleurs', dig:15, fr:15 }, { n:7, title:'Lithium Batteries', tfr:'Batteries au lithium', dig:18, fr:18 } ]
   },/*E:pe*/
   /*G:hm*/hm: {
     name:'High school math', title:'High School Math', slug:'high-school-math', folder:'highschool', intro:'Title page',
@@ -1214,10 +1214,10 @@ const GUIDES = {
     fr:{ title:'Mathématiques du lycée', pdf:'high-school-math/high-school-math-guide-fr.pdf', file:'Mathematiques du lycee - Adam El Sakka.pdf' },
     desc:'Functions, natural logarithm, complex numbers, counting, conditional probability, exponential, integration, sequences, transformations and space geometry. Made from my handwritten senior-year notes, with worked examples and diagrams, in English and French.',
     ED: {
-      dig: { pages:41, title:'High school math, English edition', src:(p, t) => `high-school-math/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
-      fr:  { pages:41, title:'Mathématiques du lycée, édition française', src:(p, t) => `high-school-math/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig: { pages:43, title:'High school math, English edition', src:(p, t) => `high-school-math/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:43, title:'Mathématiques du lycée, édition française', src:(p, t) => `high-school-math/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Functions', tfr:'Fonctions', dig:2, fr:2 }, { n:2, title:'The Natural Logarithm', tfr:'Fonction logarithme népérien', dig:8, fr:8 }, { n:3, title:'Complex Numbers', tfr:'Les nombres complexes', dig:9, fr:9 }, { n:4, title:'Counting', tfr:'Dénombrement', dig:15, fr:15 }, { n:5, title:'Conditional Probability', tfr:'Probabilité conditionnelle', dig:17, fr:17 }, { n:6, title:'The Exponential Function', tfr:'Fonction exponentielle de base e', dig:20, fr:20 }, { n:7, title:'Integration', tfr:'Intégration', dig:22, fr:22 }, { n:8, title:'Sequences', tfr:'Suites numériques', dig:26, fr:26 }, { n:9, title:'Transformations', tfr:'Les transformations', dig:29, fr:29 }, { n:10, title:'Space Geometry', tfr:'Géométrie dans l’espace', dig:36, fr:36 } ]
+    CH: [ { n:1, title:'Functions', tfr:'Fonctions', dig:4, fr:4 }, { n:2, title:'The Natural Logarithm', tfr:'Fonction logarithme népérien', dig:10, fr:10 }, { n:3, title:'Complex Numbers', tfr:'Les nombres complexes', dig:11, fr:11 }, { n:4, title:'Counting', tfr:'Dénombrement', dig:17, fr:17 }, { n:5, title:'Conditional Probability', tfr:'Probabilité conditionnelle', dig:19, fr:19 }, { n:6, title:'The Exponential Function', tfr:'Fonction exponentielle de base e', dig:22, fr:22 }, { n:7, title:'Integration', tfr:'Intégration', dig:24, fr:24 }, { n:8, title:'Sequences', tfr:'Suites numériques', dig:28, fr:28 }, { n:9, title:'Transformations', tfr:'Les transformations', dig:31, fr:31 }, { n:10, title:'Space Geometry', tfr:'Géométrie dans l’espace', dig:38, fr:38 } ]
   },/*E:hm*/
   /*G:hp*/hp: {
     name:'High school physics', title:'High School Physics', slug:'high-school-physics', folder:'highschool', intro:'Title page',
@@ -1225,16 +1225,28 @@ const GUIDES = {
     fr:{ title:'Physique du lycée', pdf:'high-school-physics/high-school-physics-guide-fr.pdf', file:'Physique du lycee - Adam El Sakka.pdf' },
     desc:'Energy, momentum, RC and RL circuits, electromagnetic induction, the photoelectric effect, the atom and its spectra, the nucleus and radioactivity. Made from my handwritten senior-year notes, with diagrams, circuits and graphs, in English and French.',
     ED: {
-      dig: { pages:26, title:'High school physics, English edition', src:(p, t) => `high-school-physics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
-      fr:  { pages:26, title:'Physique du lycée, édition française', src:(p, t) => `high-school-physics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+      dig: { pages:28, title:'High school physics, English edition', src:(p, t) => `high-school-physics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:28, title:'Physique du lycée, édition française', src:(p, t) => `high-school-physics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
     },
-    CH: [ { n:1, title:'Energy', tfr:'Énergie', dig:2, fr:2 }, { n:2, title:'Momentum', tfr:'Quantité de mouvement', dig:4, fr:4 }, { n:3, title:'RC Circuits', tfr:'Dipôle RC', dig:6, fr:6 }, { n:4, title:'Electromagnetic Induction', tfr:'Induction électromagnétique', dig:9, fr:9 }, { n:5, title:'Self-Induction (RL Circuits)', tfr:'Auto-induction (dipôle RL)', dig:12, fr:12 }, { n:6, title:'The Photoelectric Effect', tfr:'Effet photoélectrique', dig:16, fr:16 }, { n:7, title:'The Atom (Spectroscopy)', tfr:'L’atome (spectroscopie)', dig:19, fr:19 }, { n:8, title:'The Atomic Nucleus', tfr:'Le noyau atomique', dig:22, fr:22 }, { n:9, title:'Radioactivity', tfr:'La radioactivité', dig:24, fr:24 } ]
+    CH: [ { n:1, title:'Energy', tfr:'Énergie', dig:4, fr:4 }, { n:2, title:'Momentum', tfr:'Quantité de mouvement', dig:6, fr:6 }, { n:3, title:'RC Circuits', tfr:'Dipôle RC', dig:8, fr:8 }, { n:4, title:'Electromagnetic Induction', tfr:'Induction électromagnétique', dig:11, fr:11 }, { n:5, title:'Self-Induction (RL Circuits)', tfr:'Auto-induction (dipôle RL)', dig:14, fr:14 }, { n:6, title:'The Photoelectric Effect', tfr:'Effet photoélectrique', dig:18, fr:18 }, { n:7, title:'The Atom (Spectroscopy)', tfr:'L’atome (spectroscopie)', dig:21, fr:21 }, { n:8, title:'The Atomic Nucleus', tfr:'Le noyau atomique', dig:24, fr:24 }, { n:9, title:'Radioactivity', tfr:'La radioactivité', dig:26, fr:26 } ]
   },/*E:hp*/
+  /*G:hc*/hc: {
+    name:'High school chemistry', title:'High School Chemistry', slug:'high-school-chemistry', folder:'highschool', intro:'Title page',
+    pdf:'high-school-chemistry/high-school-chemistry-guide-en.pdf', file:'High School Chemistry - Adam El Sakka.pdf',
+    fr:{ title:'Chimie du lycée', pdf:'high-school-chemistry/high-school-chemistry-guide-fr.pdf', file:'Chimie du lycee - Adam El Sakka.pdf' },
+    desc:'Solutions, reaction rates, chemical equilibrium, functional groups, alcohols, aldehydes and ketones, carboxylic acids, strong acids and bases. Made from my handwritten senior-year notes and completed from class material, with diagrams, graphs and worked examples, in English and French.',
+    ED: {
+      dig: { pages:32, title:'High school chemistry, English edition', src:(p, t) => `high-school-chemistry/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:32, title:'Chimie du lycée, édition française', src:(p, t) => `high-school-chemistry/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:0, title:'Basic Rules', tfr:'Rappel des règles utilisées', dig:4, fr:4 }, { n:1, title:'Reaction Rate', tfr:'Vitesse de la réaction', dig:8, fr:8 }, { n:2, title:'Chemical Equilibrium', tfr:'Équilibre chimique', dig:12, fr:12 }, { n:3, title:'Functional Groups', tfr:'Groupes fonctionnels', dig:16, fr:16 }, { n:4, title:'Alcohols', tfr:'Les alcools', dig:20, fr:20 }, { n:5, title:'Aldehydes and Ketones', tfr:'Aldéhydes et cétones', dig:25, fr:25 }, { n:6, title:'Carboxylic Acids and Derivatives', tfr:'Acides carboxyliques et dérivés', dig:27, fr:27 }, { n:7, title:'Strong Acids and Strong Bases', tfr:'Acides forts et bases fortes', dig:29, fr:29 } ]
+  },/*E:hc*/
   /*NEW*/
 };
 const reader = $('reader'), rImg = $('rImg'), rPage = $('rPage'), rThumbs = $('rThumbs');
 let guide = 'calc', mode = 'dig', page = 1, lastFocus = null, thumbs = [];
 const G = () => GUIDES[guide];
+const contentsLabel = () => mode === 'fr' ? 'Table des matières' : 'Table of contents';
 const ed = () => G().ED[mode];
 function buildThumbs(){
   rThumbs.innerHTML = Array.from({ length: ed().pages }, (_, i) => `<button data-p="${i+1}" aria-label="Page ${i+1}"><img src="${ed().src(i+1, 1)}" alt="" loading="lazy"></button>`).join('');
@@ -1247,7 +1259,7 @@ function setPage(p){
   const swap = () => {
     page = p; rImg.src = ed().src(p); rImg.alt = `${ed().title}, page ${p} of ${ed().pages}`;
     const ch = G().CH.reduce((b, c) => (p >= c[mode] && (!b || c[mode] >= b[mode])) ? c : b, null);
-    $('rChap').textContent = ch ? (mode === 'fr' ? `Chapitre ${ch.n} : ${ch.tfr}` : `Chapter ${ch.n}: ${ch.title}`) : (mode === 'fr' ? 'Page de titre' : G().intro); $('rNum').textContent = p;
+    $('rChap').textContent = ch ? (mode === 'fr' ? `Chapitre ${ch.n} : ${ch.tfr}` : `Chapter ${ch.n}: ${ch.title}`) : (p > 1 && mode !== 'hand' ? contentsLabel() : mode === 'fr' ? 'Page de titre' : G().intro); $('rNum').textContent = p;
     $('rBar').style.width = (p / ed().pages * 100) + '%'; $('rPrev').disabled = p === 1; $('rNext').disabled = p === ed().pages;
     thumbs.forEach((b, i) => b.classList.toggle('on', i + 1 === p));
     const tb = thumbs[p - 1]; rThumbs.scrollLeft = tb.offsetLeft - rThumbs.clientWidth / 2 + tb.offsetWidth / 2;
@@ -1266,7 +1278,7 @@ function openReader(p, m, g){ lastFocus = document.activeElement; guide = GUIDES
 function closeReader(){ reader.classList.remove('on'); document.body.style.overflow = (cpOpen || libOpen) ? 'hidden' : ''; setTimeout(() => reader.hidden = true, 350); if (lastFocus) lastFocus.focus(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
-const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] }, { id:'highschool', name:'High School', guides:['hm', 'hp'] } ];
+const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] }, { id:'highschool', name:'High School', guides:['hm', 'hp', 'hc'] } ];
 const IC = {
   pdf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>',
   hash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2 4.8 14M11.2 2 10 14M2.5 5.7h11.5M2 10.3h11.5"/></svg>',
