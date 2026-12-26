@@ -277,7 +277,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .r-pages{width:calc(var(--pw,800px) + 24px);margin:0 auto;padding:12px}
 .r-pages img{display:block;width:100%;height:auto;aspect-ratio:1240/1754;margin:0 0 12px;background:#fff;box-shadow:0 1px 4px rgba(11,27,51,.16)}
 .r-tools{flex:none;display:flex;align-items:center;gap:2px}
-.r-tools .r-ctoc{display:none}
+@media (min-width:861px){
+.r-tools{display:contents}
+#rClose{order:-2}
+.r-ctoc{order:-1}
+.reader.notoc .r-toc{display:none}
+.reader:not(.notoc) .r-ctoc{background:var(--signal-soft)}
+}
 .r-goto{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;padding:0 8px}
 .r-goto input{width:46px;height:36px;border:1px solid var(--rule);border-radius:9px;text-align:center;font:600 16px var(--sans);color:var(--ink);background:#fff}
 .r-zoom{min-width:52px;text-align:center;font-size:14px;color:var(--slate)}
@@ -287,7 +293,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .r-top{position:static;height:58px;padding:0 6px;gap:6px}
 .r-lang button{padding:0 9px}
 .r-tools{position:absolute;left:0;right:0;bottom:0;z-index:3;height:56px;padding:0 6px;background:#fff;border-top:1px solid var(--rule);justify-content:space-between}
-.r-tools .r-ctoc{display:inline-flex}
 .r-zoom{display:none}
 .r-body{margin-bottom:56px}
 .r-toc{position:absolute;inset:0;width:auto;z-index:2;border:0;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
@@ -1255,7 +1260,11 @@ function fitPages(z){
   $('rZoom').textContent = Math.round(zoom * 100) + '%'; $('rOut').disabled = zoom <= .5; $('rIn').disabled = zoom >= 3;
   rStage.scrollTop = y * rStage.scrollHeight - rStage.clientHeight / 2; rStage.scrollLeft = x * rStage.scrollWidth - rStage.clientWidth / 2;
 }
-const tocOpen = on => { reader.classList.toggle('toc', on); $('rTocBtn').setAttribute('aria-expanded', on); };
+const tocOpen = on => { reader.classList.toggle('toc', on); tocState(); };
+const tocState = () => $('rTocBtn').setAttribute('aria-expanded', small.matches ? reader.classList.contains('toc') : !reader.classList.contains('notoc'));
+/* PC: the button hides or shows the side bar, and the choice is remembered */
+function sideBar(){ const off = reader.classList.toggle('notoc'); try { localStorage.setItem('rSide', off ? '0' : '1'); } catch (e) {} tocState(); fitPages(zoom); }
+try { reader.classList.toggle('notoc', localStorage.getItem('rSide') === '0'); } catch (e) {}
 function buildReader(p){
   const e = ed(), fr = mode === 'fr';
   rPages.lang = fr ? 'fr' : 'en'; $('rTitle').textContent = e.title.replace(/, [^,]*(edition|édition)[^,]*$/, ''); $('rTot').textContent = e.pages; $('rTocTxt').textContent = fr ? 'Sommaire' : 'Contents';
@@ -1371,13 +1380,13 @@ $('rClose').addEventListener('click', closeReader);
 $('rOut').addEventListener('click', () => fitPages(zoom - .25));
 $('rIn').addEventListener('click', () => fitPages(zoom + .25));
 $('rLang').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); });
-$('rTocBtn').addEventListener('click', () => tocOpen(!reader.classList.contains('toc')));
+$('rTocBtn').addEventListener('click', () => { if (small.matches) tocOpen(!reader.classList.contains('toc')); else sideBar(); });
 rToc.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b){ tocOpen(false); goPage(+b.dataset.p); } });
 $('rNum').addEventListener('focus', e => e.target.select());
 $('rNum').addEventListener('change', e => { const n = parseInt(e.target.value, 10); e.target.blur(); tocOpen(false); goPage(n || page); });
 $('rNum').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 rStage.addEventListener('scroll', () => { if (rTick) return; rTick = requestAnimationFrame(() => { rTick = 0; if (reader.hidden || !rPages.firstChild) return; const p = Math.max(1, Math.min(ed().pages, Math.floor((rStage.scrollTop + rStage.clientHeight * .4) / step()) + 1)); if (p !== page) showPage(p); }); }, { passive: true });
-addEventListener('resize', () => { if (!reader.hidden && rPages.firstChild) fitPages(zoom); });
+addEventListener('resize', () => { if (!reader.hidden && rPages.firstChild){ tocState(); fitPages(zoom); } });
 addEventListener('keydown', e => {
   if (reader.hidden) return;
   if (e.key === 'Escape'){ e.stopImmediatePropagation(); if (reader.classList.contains('toc')) tocOpen(false); else closeReader(); return; }
