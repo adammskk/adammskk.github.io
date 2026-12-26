@@ -210,16 +210,22 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media (max-width:700px){.path{--x:10px}.stop{grid-template-columns:1fr;padding-left:34px}.stop .d{text-align:left;padding:0 0 8px}.stop .b{padding-left:0}}
 
 /* certifications: list and preview */
-.certs{display:grid;grid-template-columns:minmax(0,470fr) minmax(0,586fr);gap:clamp(28px,4vw,44px);align-items:start}
+.certs{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,44px);align-items:start}
+.certs.open{grid-template-columns:minmax(0,470fr) minmax(0,586fr)}
+.cpane[hidden]{display:none}
+.cpane{animation:cpanein .3s var(--ease)}
+@keyframes cpanein{from{opacity:0;transform:translateY(8px)}}
 .clist{list-style:none}
 .clist>li{border-bottom:1px solid var(--rule)}
 .crow{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 14px 8px 12px;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .2s}
 .crow .lg.xs{width:30px;height:30px}
 .crow b{flex:1;font-size:16.5px;font-weight:600;line-height:1.25}
-.crow em{font-style:normal;font-size:14.5px;color:var(--slate);white-space:nowrap}
+.crow i{flex:1;font-style:normal;font-size:15px;color:var(--slate)}
+.certs.open .crow i{display:none}
+.crow em{min-width:68px;text-align:right;font-style:normal;font-size:14.5px;color:var(--slate);white-space:nowrap}
 .crow:hover{background:var(--panel)}
-.crow[aria-pressed="true"]{background:var(--signal)}
-.crow[aria-pressed="true"] em{color:var(--ink)}
+.crow[aria-expanded="true"]{background:var(--signal)}
+.crow[aria-expanded="true"] em{color:var(--ink)}
 .cshot{display:grid;place-items:center;width:100%;aspect-ratio:900/637;padding:0;border:1px solid var(--rule);background:var(--panel);overflow:hidden;cursor:pointer;box-shadow:0 26px 50px -28px rgba(11,27,51,.5)}
 .cshot img{display:block;width:100%;height:100%;object-fit:contain}
 .cshot svg{display:block;width:100%;height:100%}
@@ -227,7 +233,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .cinfo .k{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--slate);margin-bottom:10px}
 .cinfo .btn{flex:none}
 @media (min-width:861px){.cinfo{align-items:flex-start;min-height:112px}.cinfo .btn{margin-top:30px}}
-@media (max-width:860px){.certs{grid-template-columns:minmax(0,1fr)}.crow{padding-left:8px;padding-right:8px}.crow b{font-size:16px}.crow em{font-size:13.5px}.clist .cpane{padding:16px 0 24px}.cinfo{flex-direction:column;align-items:flex-start;margin-top:18px}}
+@media (max-width:860px){.crow i{display:none}.certs.open{grid-template-columns:minmax(0,1fr)}.crow{padding-left:8px;padding-right:8px}.crow b{font-size:16px}.crow em{font-size:13.5px}.clist .cpane{padding:16px 0 24px}.cinfo{flex-direction:column;align-items:flex-start;margin-top:18px}}
 
 
 /* guides */
@@ -796,9 +802,9 @@ footer a{font-weight:600;color:var(--ink)}
     </div>
     <div class="certs rv" id="certs">
       <ul class="clist" id="clist"></ul>
-      <div class="cpane" id="cpane" aria-live="polite">
+      <div class="cpane" id="cpane" hidden>
         <button class="cshot" id="cShot"></button>
-        <div class="cinfo"><div><div class="k" id="cBy"></div><div class="tags" id="cTags"></div></div><a class="btn sig sm" id="cOpen" href="#cert-cswa">View details</a></div>
+        <div class="cinfo"><div><div class="k" id="cBy"></div><div class="tags" id="cTags"></div></div><a class="btn sig sm" id="cOpen" href="#certifications">View details</a></div>
       </div>
     </div>
   </div>
@@ -1045,27 +1051,60 @@ const CERTS = [
 ];
 let uid = 0; const uniq = s => { const u = '_' + (++uid); return s.replace(/id="([\w-]+)"/g, 'id="$1' + u + '"').replace(/url\(#([\w-]+)\)/g, 'url(#$1' + u + ')'); };
 const clist = $('clist'), cpane = $('cpane'), certs = $('certs');
-clist.innerHTML = CERTS.map(c => `<li><button class="crow" aria-pressed="false">${lgx(c.logo)}<b>${c.name}</b><em>${c.date}</em></button></li>`).join('');
+clist.innerHTML = CERTS.map(c => `<li><button class="crow" aria-expanded="false" aria-controls="cpane">${lgx(c.logo)}<b>${c.name}</b><i>${c.by}</i><em>${c.date}</em></button></li>`).join('');
 const crows = [...clist.querySelectorAll('.crow')], narrow = matchMedia('(max-width:860px)');
-let shown = CERTS.findIndex(c => c.slug === 'cswa');
+let shown = -1, seen = false, touching = false, idle = 0;
+/* change the layout without moving the element the reader is looking at */
+function keepStill(el, change){ const y = el.getBoundingClientRect().top; change(); const d = el.getBoundingClientRect().top - y; if (Math.abs(d) > .5) scrollBy({ top: d, behavior:'instant' }); }
 /* on phones the certificate opens under the row that was tapped */
-function placePane(){ (narrow.matches ? crows[shown].parentNode : certs).appendChild(cpane); }
-function showCert(k){
-  shown = k; const c = CERTS[k];
-  crows.forEach((r, i) => r.setAttribute('aria-pressed', String(i === k)));
+function placePane(){ if (shown >= 0) (narrow.matches ? crows[shown].parentNode : certs).appendChild(cpane); }
+function openCert(k){
+  shown = k; seen = false; const c = CERTS[k];
+  crows.forEach((r, i) => r.setAttribute('aria-expanded', String(i === k)));
   $('cShot').innerHTML = CERTIMG[c.slug] ? `<img src="${CERTIMG[c.slug].replace('certs/', 'certs/full/')}" alt="">` : uniq(ARTS[c.art]());
   $('cShot').setAttribute('aria-label', 'View details: ' + c.name);
   $('cBy').innerHTML = lgx(c.logo) + c.by;
   $('cTags').innerHTML = c.skills.map(s => `<span class="tag">${s}</span>`).join('');
-  $('cOpen').href = '#cert-' + c.slug; placePane();
+  $('cOpen').href = '#cert-' + c.slug;
+  cpane.hidden = false; certs.classList.add('open'); placePane();
+}
+function closeCert(){
+  if (shown < 0) return;
+  if (cpane.contains(document.activeElement)) crows[shown].focus({ preventScroll:true });
+  crows[shown].setAttribute('aria-expanded', 'false'); shown = -1; cpane.hidden = true; certs.classList.remove('open');
 }
 crows.forEach((r, i) => r.addEventListener('click', () => {
-  const y = r.getBoundingClientRect().top; showCert(i);
-  if (narrow.matches) scrollBy({ top: r.getBoundingClientRect().top - y, behavior:'instant' });
+  if (i === shown){ keepStill(r, closeCert); return; }
+  keepStill(r, () => openCert(i));
+  /* bring the certificate into view if it opened past the edge of the screen */
+  const b = $('cShot').getBoundingClientRect(), low = b.bottom + 16 - innerHeight, high = b.top - 84;
+  const d = high < 0 ? high : low > 0 ? Math.min(low, high) : 0;
+  if (d) scrollBy({ top: d, behavior: reduce ? 'instant' : 'smooth' });
 }));
-$('cShot').addEventListener('click', () => location.hash = 'cert-' + CERTS[shown].slug);
+/* scrolling away closes it, once the scroll has settled so the page never jumps mid-swipe */
+function shotVisible(){ const b = $('cShot').getBoundingClientRect(); return Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 68)) / b.height; }
+function scrolledAway(){
+  if (shown < 0 || cpOpen || libOpen || touching) return;
+  if (shotVisible() > .4) return;
+  const row = crows[shown].parentNode, above = $('cShot').getBoundingClientRect().top < 68;
+  keepStill(above ? (narrow.matches && row.nextElementSibling) || $('experience') : crows[0], closeCert);
+}
+function certScroll(){
+  if (shown < 0 || cpOpen || libOpen) return;
+  if (!seen){ seen = shotVisible() > .6; return; }
+  clearTimeout(idle); idle = setTimeout(scrolledAway, 110);
+}
+addEventListener('scroll', certScroll, { passive:true });
+addEventListener('touchstart', () => touching = true, { passive:true });
+['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { touching = e.touches.length > 0; certScroll(); }, { passive:true }));
+/* pressing anywhere else closes it (pointer events, because iOS sends no click for plain page areas) */
+let press = null;
+addEventListener('pointerdown', e => { press = shown >= 0 && !cpOpen && !libOpen && e.button === 0 && !e.target.closest('.crow,#cpane') ? { x:e.clientX, y:e.clientY, el:e.target } : null; });
+addEventListener('pointercancel', () => press = null);
+addEventListener('pointerup', e => { const p = press; press = null; if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 10) setTimeout(() => { if (shown >= 0 && !cpOpen && !libOpen) keepStill(p.el, closeCert); }, 40); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && shown >= 0 && !cpOpen && !libOpen) keepStill(crows[shown], closeCert); });
+$('cShot').addEventListener('click', () => { if (shown >= 0) location.hash = 'cert-' + CERTS[shown].slug; });
 narrow.addEventListener('change', placePane);
-showCert(shown);
 
 /* ================= contact wave ================= */
 const wave = $('wave'); let waveVisible = false;
