@@ -1234,6 +1234,17 @@ const GUIDES = {
     },
     CH: [ { n:1, title:'Power Electronics Basics', tfr:'Bases de l’électronique de puissance', dig:3, fr:3 }, { n:2, title:'Buck Converter', tfr:'Hacheur série', dig:5, fr:5 }, { n:3, title:'Boost, Buck-Boost and Full Bridge', tfr:'Hacheur parallèle, à stockage inductif et en pont', dig:8, fr:8 }, { n:4, title:'Losses, Efficiency and Cooling', tfr:'Pertes, rendement et refroidissement', dig:11, fr:11 }, { n:5, title:'Fourier Series and Power', tfr:'Séries de Fourier et puissance', dig:13, fr:13 }, { n:6, title:'Inverters', tfr:'Les onduleurs', dig:15, fr:15 }, { n:7, title:'Lithium Batteries', tfr:'Batteries au lithium', dig:18, fr:18 } ]
   },/*E:pe*/
+  /*G:se*/se: {
+    name:'Electronic systems', title:'Electronic Systems 1', slug:'electronic-systems', folder:'electrical', intro:'Title page',
+    pdf:'systemes-electroniques/systemes-electroniques-guide-en.pdf', file:'Electronic Systems 1 - Adam El Sakka.pdf',
+    fr:{ title:'Systèmes électroniques 1', pdf:'systemes-electroniques/systemes-electroniques-guide-fr.pdf', file:'Systemes electroniques 1 - Adam El Sakka.pdf' },
+    desc:'Circuit laws and theorems, voltage amplifiers, the operational amplifier with negative and positive feedback, then step response, Bode diagrams and the gain bandwidth product. Made from my second-year notes, with circuits and curves, in English and French.',
+    ED: {
+      dig: { pages:14, title:'Electronic systems 1, English edition', src:(p, t) => `systemes-electroniques/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:14, title:'Systèmes électroniques 1, édition française', src:(p, t) => `systemes-electroniques/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Fundamental Laws', tfr:'Lois fondamentales', dig:3, fr:3 }, { n:2, title:'Amplification Function', tfr:'Fonction d’amplification', dig:7, fr:7 }, { n:3, title:'Operational Amplifier', tfr:'Amplificateur opérationnel', dig:9, fr:9 }, { n:4, title:'First-Order Circuits', tfr:'Circuits du 1er ordre', dig:12, fr:12 } ]
+  },/*E:se*/
   /*G:hm*/hm: {
     name:'High school math', title:'High School Math', slug:'high-school-math', folder:'highschool', intro:'Title page',
     pdf:'high-school-math/high-school-math-guide-en.pdf', file:'High School Math - Adam El Sakka.pdf',
@@ -1324,7 +1335,7 @@ function hideReader(){ if (!reader.classList.contains('on')) return; reader.clas
 addEventListener('popstate', () => { if (!reader.hidden) hideReader(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
-const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe'] }, { id:'highschool', name:'High School', guides:['hm', 'hp', 'hc'] } ];
+const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe', 'se'] }, { id:'highschool', name:'High School', guides:['hm', 'hp', 'hc'] } ];
 const IC = {
   pdf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>',
   hash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2 4.8 14M11.2 2 10 14M2.5 5.7h11.5M2 10.3h11.5"/></svg>',
