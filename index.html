@@ -1245,6 +1245,17 @@ const GUIDES = {
     },
     CH: [ { n:1, title:'Fundamental Laws', tfr:'Lois fondamentales', dig:3, fr:3 }, { n:2, title:'Amplification Function', tfr:'Fonction d’amplification', dig:7, fr:7 }, { n:3, title:'Operational Amplifier', tfr:'Amplificateur opérationnel', dig:9, fr:9 }, { n:4, title:'First-Order Circuits', tfr:'Circuits du 1er ordre', dig:12, fr:12 } ]
   },/*E:se*/
+  /*G:om*/om: {
+    name:'Orbital mechanics', title:'Orbital Mechanics', slug:'orbital-mechanics', folder:'aerospace', intro:'Title page',
+    pdf:'orbital-mechanics/orbital-mechanics-guide-en.pdf', file:'Orbital Mechanics - Adam El Sakka.pdf',
+    fr:{ title:'Mécanique orbitale', pdf:'orbital-mechanics/orbital-mechanics-guide-fr.pdf', file:'Mecanique orbitale - Adam El Sakka.pdf' },
+    desc:'Reference frames, Kepler’s ellipses and eccentricity, speed and acceleration on an orbit, Newton’s law of gravitation, then reaching orbit and observing the Earth. With computed orbits, graphs and comparison tables, in English and French.',
+    ED: {
+      dig: { pages:15, title:'Orbital mechanics, English edition', src:(p, t) => `orbital-mechanics/en/${t ? 't' : 'd'}${pad2(p)}.jpg` },
+      fr:  { pages:15, title:'Mécanique orbitale, édition française', src:(p, t) => `orbital-mechanics/fr/${t ? 't' : 'd'}${pad2(p)}.jpg` }
+    },
+    CH: [ { n:1, title:'Reference Frames and Ellipses', tfr:'Référentiels et ellipses', dig:3, fr:3 }, { n:2, title:'Speed and Acceleration on an Orbit', tfr:'Vitesse et accélération sur une orbite', dig:6, fr:6 }, { n:3, title:'Force and Gravitation', tfr:'Force et gravitation', dig:9, fr:9 }, { n:4, title:'Reaching Orbit and Missions', tfr:'Mise en orbite et missions', dig:12, fr:12 } ]
+  },/*E:om*/
   /*G:hm*/hm: {
     name:'High school math', title:'High School Math', slug:'high-school-math', folder:'highschool', intro:'Title page',
     pdf:'high-school-math/high-school-math-guide-en.pdf', file:'High School Math - Adam El Sakka.pdf',
@@ -1335,7 +1346,7 @@ function hideReader(){ if (!reader.classList.contains('on')) return; reader.clas
 addEventListener('popstate', () => { if (!reader.hidden) hideReader(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-read]'); if (b) openReader(+b.dataset.read, b.dataset.mode, b.dataset.guide); });
 /* ================= guide library: folders, guide cards, search ================= */
-const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe', 'se'] }, { id:'highschool', name:'High School', guides:['hm', 'hp', 'hc'] } ];
+const FOLDERS = [ { id:'mathematics', name:'Mathematics', guides:['calc', 'de', 'la', 'ps', 'vs'] }, { id:'physics', name:'Physics', guides:['em', 'cp', 'dy', 'ow'] }, { id:'chemistry', name:'Chemistry', guides:['ch'] }, { id:'electrical', name:'Electrical Engineering', guides:['dl', 'pe', 'se'] }, { id:'aerospace', name:'Aerospace Engineering', guides:['om'] }, { id:'highschool', name:'High School', guides:['hm', 'hp', 'hc'] } ];
 const IC = {
   pdf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>',
   hash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2 4.8 14M11.2 2 10 14M2.5 5.7h11.5M2 10.3h11.5"/></svg>',

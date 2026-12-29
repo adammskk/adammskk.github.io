@@ -9,7 +9,7 @@ A static site with no build step: open `index.html` in a browser, or host it as-
 - **Experience**: physics and maths tutoring, with a timeline chart
 - **Education**: Beirut Arab University, admissions (May 2026), Université Grenoble Alpes, as a scroll-drawn timeline
 - **Certifications**: a list of nine credentials with a large preview of the selected certificate (`certs/`), and a details page for each
-- **Guides**: a guide library with folders (Mathematics: calculus, differential equations, linear algebra, probability and statistics, and vector spaces, matrices and data fitting; Physics: electricity and magnetism, classical physics, dynamics, and oscillations, waves, electrostatics and thermodynamics; Chemistry: principles of chemistry; Electrical Engineering: digital logic, power electronics and electronic systems), search, an in-page reader and downloadable PDFs
+- **Guides**: a guide library with folders (Mathematics: calculus, differential equations, linear algebra, probability and statistics, and vector spaces, matrices and data fitting; Physics: electricity and magnetism, classical physics, dynamics, and oscillations, waves, electrostatics and thermodynamics; Chemistry: principles of chemistry; Electrical Engineering: digital logic, power electronics and electronic systems; Aerospace Engineering: orbital mechanics), search, an in-page reader and downloadable PDFs
 
 `calculus/`, `differential-equations/`, `linear-algebra/`, `probability-statistics/`, `electricity-magnetism/`, `classical-physics/`, `dynamics/` and `principles-of-chemistry/` each hold the handwritten note pages (`pNN.jpg`) with thumbnails (`tNN.jpg`), the digital edition in `digital/` (`dNN.jpg`, `tNN.jpg`), and the guide as a PDF.
 
