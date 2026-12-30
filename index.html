@@ -1030,7 +1030,7 @@ const ARTS = {
 };
 const CERTIMG = {python:'certs/python.jpg', rocket:'certs/rocket.jpg', cswa:'certs/cswa.jpg', matlab:'certs/matlab.jpg', simulink:'certs/simulink.jpg', simscape:'certs/simscape.jpg', circuits:'certs/circuits.jpg', controls:'certs/controls.jpg'};
 const LOGOS = {cisco:'logos/cisco.png', umich:'logos/umich.png', dassault:'logos/dassault.png', mathworks:'logos/mathworks.png', ifl:'logos/ifl.png'};
-const lgx = (k, cls) => `<img class="lg ${cls === undefined ? 'xs' : cls}" src="${LOGOS[k]}" alt="" width="22" height="22">`;
+const lgx = (k, cls) => k && LOGOS[k] ? `<img class="lg ${cls === undefined ? 'xs' : cls}" src="${LOGOS[k]}" alt="" width="22" height="22">` : '';
 const CERTS = [
   { name:'Le Mouvement en Orbite (CNES)', by:'France Université Numérique (FUN)', date:'Dec 2026', id:'935cc82164ef3fdb04101a088eee8cb1f4ca788c', art:'orbit', logo:'', slug:'orbit', skills:['Orbital mechanics','Kepler’s laws','Satellite attitude control','Space environment'] },
   { name:'Control Design Onramp with Simulink', by:'MathWorks', date:'Dec 2026', id:'', art:'matlab', logo:'mathworks', slug:'controls', skills:['Control design','PID control','Simulink','Linearization'] },
