@@ -1029,10 +1029,10 @@ const ARTS = {
   delf(){ return svgA(`<path d="M70 50 H330 a14 14 0 0 1 14 14 V150 a14 14 0 0 1 -14 14 H150 L110 200 L114 164 H70 a14 14 0 0 1 -14 -14 V64 a14 14 0 0 1 14 -14Z" fill="${SIG}" stroke="${NAVY}" stroke-width="2" stroke-linejoin="round"/><text x="200" y="122" text-anchor="middle" font-family="Archivo, sans-serif" font-style="italic" font-weight="700" font-size="38" fill="${NAVY}">Bonjour</text>`); }
 };
 const CERTIMG = {orbit:'certs/orbit.svg', python:'certs/python.jpg', rocket:'certs/rocket.jpg', cswa:'certs/cswa.jpg', matlab:'certs/matlab.jpg', simulink:'certs/simulink.jpg', simscape:'certs/simscape.jpg', circuits:'certs/circuits.jpg', controls:'certs/controls.jpg'};
-const LOGOS = {cisco:'logos/cisco.png', umich:'logos/umich.png', dassault:'logos/dassault.png', mathworks:'logos/mathworks.png', ifl:'logos/ifl.png', cnes:'logos/cnes.svg'};
+const LOGOS = {cisco:'logos/cisco.png', umich:'logos/umich.png', dassault:'logos/dassault.png', mathworks:'logos/mathworks.png', ifl:'logos/ifl.png', cnes:'https://commons.wikimedia.org/wiki/Special:FilePath/Logo_CNES_2017_triangulaire_bleu.png'};
 const lgx = (k, cls) => k && LOGOS[k] ? `<img class="lg ${cls === undefined ? 'xs' : cls}" src="${LOGOS[k]}" alt="" width="22" height="22">` : '';
 const CERTS = [
-  { name:'Le Mouvement en Orbite (CNES)', by:'CNES, on France Université Numérique (FUN)', date:'Dec 2026', id:'935cc82164ef3fdb04101a088eee8cb1f4ca788c', art:'orbit', logo:'cnes', slug:'orbit', skills:['Orbital mechanics','Kepler’s laws','Satellite attitude control','Space environment'] },
+  { name:'Le Mouvement en Orbite (CNES)', by:'CNES, on FUN', date:'Dec 2026', id:'935cc82164ef3fdb04101a088eee8cb1f4ca788c', art:'orbit', logo:'cnes', slug:'orbit', skills:['Orbital mechanics','Kepler’s laws','Satellite attitude control','Space environment'] },
   { name:'Control Design Onramp with Simulink', by:'MathWorks', date:'Dec 2026', id:'', art:'matlab', logo:'mathworks', slug:'controls', skills:['Control design','PID control','Simulink','Linearization'] },
   { name:'Circuit Simulation Onramp', by:'MathWorks', date:'Nov 2026', id:'', art:'matlab', logo:'mathworks', slug:'circuits', skills:['Circuit simulation','Simscape Electrical','Op-amps','Analog filters'] },
   { name:'Simscape Onramp', by:'MathWorks', date:'Nov 2026', id:'', art:'matlab', logo:'mathworks', slug:'simscape', skills:['Simscape','Physical modeling','Multidomain modeling','Simulink'] },
@@ -1500,7 +1500,7 @@ addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') closeLB
 /* ================= certification pages ================= */
 const CP = {
   orbit: {
-    kick:'CNES, on France Université Numérique (FUN)', logo:'cnes', title:'Le Mouvement en Orbite (CNES)',
+    kick:'CNES, on FUN', logo:'cnes', title:'Le Mouvement en Orbite (CNES)',
     meta:[['Issued','29 December 2026'],['Credential ID','935cc82164ef3fdb04101a088eee8cb1f4ca788c',1],['Format','Online course · Badge de réussite'],['Assessment','80% minimum to pass']],
     verify:'https://openbadgefactory.com/obv3/credentials/935cc82164ef3fdb04101a088eee8cb1f4ca788c', verifyLabel:'View verified badge',
     about:'A course on orbital motion and the physical principles governing satellites. The badge covers the application of fundamental physics and Kepler’s laws, how satellite attitude is controlled in orbit, and the hostile physical environment of space, including radiation, vacuum and thermal conditions.',
