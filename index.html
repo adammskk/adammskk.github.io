@@ -1032,6 +1032,7 @@ const CERTIMG = {python:'certs/python.jpg', rocket:'certs/rocket.jpg', cswa:'cer
 const LOGOS = {cisco:'logos/cisco.png', umich:'logos/umich.png', dassault:'logos/dassault.png', mathworks:'logos/mathworks.png', ifl:'logos/ifl.png'};
 const lgx = (k, cls) => `<img class="lg ${cls === undefined ? 'xs' : cls}" src="${LOGOS[k]}" alt="" width="22" height="22">`;
 const CERTS = [
+  { name:'Le Mouvement en Orbite (CNES)', by:'France Université Numérique (FUN)', date:'Dec 2026', id:'935cc82164ef3fdb04101a088eee8cb1f4ca788c', art:'orbit', logo:'', slug:'orbit', skills:['Orbital mechanics','Kepler’s laws','Satellite attitude control','Space environment'] },
   { name:'Control Design Onramp with Simulink', by:'MathWorks', date:'Dec 2026', id:'', art:'matlab', logo:'mathworks', slug:'controls', skills:['Control design','PID control','Simulink','Linearization'] },
   { name:'Circuit Simulation Onramp', by:'MathWorks', date:'Nov 2026', id:'', art:'matlab', logo:'mathworks', slug:'circuits', skills:['Circuit simulation','Simscape Electrical','Op-amps','Analog filters'] },
   { name:'Simscape Onramp', by:'MathWorks', date:'Nov 2026', id:'', art:'matlab', logo:'mathworks', slug:'simscape', skills:['Simscape','Physical modeling','Multidomain modeling','Simulink'] },
@@ -1498,6 +1499,14 @@ addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') closeLB
 
 /* ================= certification pages ================= */
 const CP = {
+  orbit: {
+    kick:'France Université Numérique (FUN) · CNES course', title:'Le Mouvement en Orbite (CNES)',
+    meta:[['Issued','29 December 2026'],['Credential ID','935cc82164ef3fdb04101a088eee8cb1f4ca788c',1],['Format','Online course · Badge de réussite'],['Assessment','80% minimum to pass']],
+    verify:'https://openbadgefactory.com/obv3/credentials/935cc82164ef3fdb04101a088eee8cb1f4ca788c', verifyLabel:'View verified badge',
+    about:'A course on orbital motion and the physical principles governing satellites. The badge covers the application of fundamental physics and Kepler’s laws, how satellite attitude is controlled in orbit, and the hostile physical environment of space, including radiation, vacuum and thermal conditions.',
+    listTitle:'What I studied', list:['Applying fundamental physics and Kepler’s laws to orbital motion','Understanding how satellite attitude is controlled in orbit','Understanding the space environment: radiation, vacuum and thermal conditions'],
+    skills:['Orbital mechanics','Kepler’s laws','Satellite attitude control','Space environment','Space physics']
+  },
   python: {
     kick:'Cisco Networking Academy', logo:'cisco', title:'Python Essentials 1',
     meta:[['Issued','23 November 2026'],['Credential','Student level'],['Format','Self-paced online course'],['Verified by','Credly']],
@@ -1571,7 +1580,7 @@ const CP = {
     skills:['French','Written communication','Reading comprehension','Oral comprehension']
   }
 };
-const ORDER = ['controls','circuits','simscape','simulink','python','cswa','matlab','rocket','delf'];
+const ORDER = ['orbit','controls','circuits','simscape','simulink','python','cswa','matlab','rocket','delf'];
 const cpage = $('cpage'), cpBody = $('cpBody');
 let cpOpen = false, cpReturn = 0;
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
